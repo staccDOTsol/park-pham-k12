@@ -34,6 +34,15 @@ and `cert_pp_k10.json`.
 
 ## Contents
 
+- `ParkPhamK10.lean` (`199L`, standalone zero-import Lean `4.37.1`,
+  `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`): formalizes
+  all core per-level Geometric-MGF, doubly-exponential tail, and `J >= 24`
+  threshold pillars of `K = 10` (`16/16` theorems std-3 or fewer; **`13/16`
+  depend on ZERO axioms**; `geomSeries_telescope`, `geomSeries_mul_le`, and
+  `J0_tail_all_J_ge_24` use std-3). Comment nits: `rho_0_taylor_lt` proves
+  `< 3923/10000` (while `mgf_factors_exact` plugs in `3922/10000`, certified
+  in `certify_pp_k10.py`); L78 says `27625` for proved `18625`; L137-138 says
+  `18.15` for proved `18.19`; L185 says `J >= 25` for proved `J >= 24`.
 - `ParkPhamK12.lean` (`440L`, standalone zero-import Lean `4.37.1`,
   `0` errors, `0` `sorry`, `0` `native_decide`; `1` harmless
   `exponentiation.threshold` warning on `2000^(8*199)` at L263): formalizes
@@ -57,6 +66,7 @@ and `cert_pp_k10.json`.
 ## Reproducing
 
 ```bash
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false ParkPhamK10.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false ParkPhamK12.lean
 python3 certify_pp_k12.py
 shasum -a 256 -c SHA256SUMS.txt
