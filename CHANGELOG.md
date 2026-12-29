@@ -2,6 +2,14 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-29T15:12Z - Add `K = 7` (`6.857x` vs Bell 2023) certificate and zero-import `ParkPhamK7.lean`
+
+- **Summary:** Added the double-`PASS`ed `K = 7` (`K_ln <= 10.0989`) upgrade for all `l >= 1, eps in (0, 1)`, improving `K = 48 -> 12 -> 10 -> 9 -> 8 -> 7` (`6.857x` reduction vs Bell E-JC 2023 Thm 3). All 20 prior audited files left byte-for-byte intact.
+- **Added:** `ParkPhamK7.lean` (`127L`, `4,612B`, zero-import Lean `4.37.1`, `0` errors, `0` warnings, `9/10` zero-axiom, `1/10` std-3), `REPORT_K7.md` (`3,302B`), `certify_pp_k7_tree.py` (`21,151B`, zero-`float` 60-digit directed-rounding `Decimal`, `6,630` boxes, `max_pr_over_eps = 0.99996783`, `J_0 = 42.3841373 < 43`, `1345.91s`), `cert_pp_k7_tree.json` (`677B`).
+- **Updated:** `README.md` (recording non-blocking docstring/path/trailing-newline nits), `CHANGELOG.md`, `SHA256SUMS.txt` (`24/24 OK`).
+- **Metric delta:** `K = 8 -> K = 7` (`K_ln: 11.5416 -> 10.0989`, ratio vs Bell 2023: `6.000x -> 6.857x`).
+- **Verification:** Independent double-`PASS` (full `ParkPhamK7.lean` compile/axioms + independent 60-digit Case 0/1/2/3 replay spot-checks).
+
 ## 2026-12-29T14:01Z - Add zero-import `ParkPhamK8.lean` (`10/11` zero-axiom)
 
 - **Summary:** Added standalone zero-import `ParkPhamK8.lean` (`139L`, `5,157B`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`) formalizing the `K = 8` Halving-Tree DP soundness theorem (`halving_tree_dp_sound`) and all core rational tail bounds (`10/11` zero-axiom, `1/11` std-3). All 19 prior audited files left byte-for-byte intact.
