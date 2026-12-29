@@ -1,3 +1,5 @@
+> Support independent formalization work (one-time or monthly): https://github.com/sponsors/staccDOTsol
+
 # Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate: `K = 48 -> K = 7`
 
 Author: `@staccoverflow`
@@ -100,5 +102,3 @@ shasum -a 256 -c SHA256SUMS.txt
 ## License
 
 MIT License (c) 2026 `@staccoverflow`.
-
-Support independent formalization work (one-time or monthly): https://github.com/sponsors/staccDOTsol
