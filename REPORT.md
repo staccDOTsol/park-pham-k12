@@ -18,7 +18,7 @@ then
   `arXiv:2210.03691v2` Theorem 3, `K = 48`).
 - Natural log equivalent: **`K_ln <= 17.3124`** (`12 / ln 2 <= 17.312340490`).
 - Prior-art honesty: for fixed `eps = 1/2`, Tran and Vu (E-JC 2024,
-  `arXiv:2306.13556`) already achieved `K = 3.998` (`p_c <= 3.998 q log2 l`).
+  `arXiv:2303.02144`) already achieved `K = 3.998` (`p_c <= 3.998 q log2 l`).
   Our improvement applies specifically to the **full optimal-convergence-rate
   theorem** for all `l >= 1` and all `eps in (0, 1)`.
 

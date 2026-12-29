@@ -2,6 +2,12 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-29T15:16Z - Fix Tran-Vu arXiv citation (`2306.13556` -> `2303.02144`)
+
+- **Summary:** Corrected the Tran and Vu prior-art arXiv identifier across 7 markdown documents from `arXiv:2306.13556` (unrelated Floquet theory paper) to `arXiv:2303.02144` (*A short proof of Kahn-Kalai conjecture*). Zero math, code, JSON, or Lean files modified.
+- **Updated:** `ASSUMPTIONS.md`, `README.md`, `REPORT.md`, `REPORT_K10.md`, `REPORT_K9.md`, `REPORT_K8.md`, `REPORT_K7.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`24/24 OK`).
+- **Verification:** Verified `https://arxiv.org/html/2303.02144` directly (Tran & Vu Lemma 2.1 uses the exact same `sum_{k > beta*l} C(l,k) L^{-k}` double-counting bound, explaining why `K = 3.998` holds at fixed `eps = 1/2` as `l -> inf`).
+
 ## 2026-12-29T15:12Z - Add `K = 7` (`6.857x` vs Bell 2023) certificate and zero-import `ParkPhamK7.lean`
 
 - **Summary:** Added the double-`PASS`ed `K = 7` (`K_ln <= 10.0989`) upgrade for all `l >= 1, eps in (0, 1)`, improving `K = 48 -> 12 -> 10 -> 9 -> 8 -> 7` (`6.857x` reduction vs Bell E-JC 2023 Thm 3). All 20 prior audited files left byte-for-byte intact.

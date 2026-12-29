@@ -26,7 +26,7 @@ not `q`-small.)
 | 2022/2024 | Park, Pham | Annals of Math (`arXiv:2203.17207`) | `eps = 1/2` | Unspecified universal `K` (`O(q(log l + eps^{-c}))` for general `eps`) |
 | 2023 | Bell | E-JC (`arXiv:2210.03691v2`, Theorem 3) | **All `l >= 2, eps in (0, 1)`** | **`K = 48`** (`L = 8, I = 6 floor(log2(l/eps))`) |
 | 2023 | Bell | E-JC (`arXiv:2210.03691v2`, Theorem 2) | `eps = 1/2` only | `K = 8` (`p_c <= 8 q log2(2l)`) |
-| 2024 | Tran, Vu | E-JC (`arXiv:2306.13556`) | `eps = 1/2` only | `K = 3.998` (`p_c <= 3.998 q log2(l)`) |
+| 2024 | Tran, Vu | E-JC (`arXiv:2303.02144`) | `eps = 1/2` only | `K = 3.998` (`p_c <= 3.998 q log2(l)`) |
 
 Notes:
 - For fixed `eps = 1/2`, Tran and Vu (2024) already achieved `K = 3.998` (better than Bell's `8`). We do NOT claim a record at `eps = 1/2`.

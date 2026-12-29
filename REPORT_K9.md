@@ -18,7 +18,7 @@ then
   `arXiv:2210.03691v2` Theorem 3, `K = 48`; improves our own `K = 12 -> 10` to `K = 9`).
 - Natural log equivalent: **`K_ln <= 12.9843`** (`9 / ln 2 <= 12.984255368`).
 - Prior-art honesty: for fixed `eps = 1/2` only, Tran and Vu (E-JC 2024,
-  `arXiv:2306.13556`) give `K = 3.998` (`p_c <= 3.998 q log2 l`). Our bound
+  `arXiv:2303.02144`) give `K = 3.998` (`p_c <= 3.998 q log2 l`). Our bound
   tightens the **full optimal-convergence-rate theorem** for all `l >= 1` and
   all `eps in (0, 1)`.
 
