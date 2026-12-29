@@ -2,6 +2,13 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-29T14:01Z - Add zero-import `ParkPhamK8.lean` (`10/11` zero-axiom)
+
+- **Summary:** Added standalone zero-import `ParkPhamK8.lean` (`139L`, `5,157B`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`) formalizing the `K = 8` Halving-Tree DP soundness theorem (`halving_tree_dp_sound`) and all core rational tail bounds (`10/11` zero-axiom, `1/11` std-3). All 19 prior audited files left byte-for-byte intact.
+- **Added:** `ParkPhamK8.lean` (`43da553c91973146ad2963ece2312292cb2f4dcc1b755dee04236145161f7a5c`).
+- **Updated:** `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`20/20 OK`).
+- **Verification:** Independent zero-nit double-`PASS`.
+
 ## 2026-12-29T13:59Z - Add `K = 8` (`6.000x` vs Bell 2023) Halving-Tree DP certificate
 
 - **Summary:** Added the zero-defect double-`PASS`ed `K = 8` (`K_ln <= 11.5416`) upgrade for all `l >= 1, eps in (0, 1)`, improving `K = 48 -> 12 -> 10 -> 9 -> 8` (`6.000x` reduction vs Bell E-JC 2023 Thm 3) via the new **Halving-Tree Exact Legal-Path DP**. All 16 prior audited files left byte-for-byte intact.

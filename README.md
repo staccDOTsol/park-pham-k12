@@ -29,10 +29,18 @@ then
 | `K = 12` | `4.000x` | `17.3124` | `certify_pp_k12.py` (`12,348` pairs) | `ParkPhamK12.lean` (`11/14` zero-axiom) |
 | `K = 10` | `4.800x` | `14.4270` | `certify_pp_k10.py` (`557` boxes) | `ParkPhamK10.lean` (`13/16` zero-axiom) |
 | `K = 9` | `5.333x` | `12.9843` | `certify_pp_k9.py` (`1,308` boxes) | `ParkPhamK9.lean` (`13/16` zero-axiom) |
-| **`K = 8`** | **`6.000x`** | **`11.5416`** | **`certify_pp_k8_tree.py` (`1,133` boxes)** | Halving-tree DP (see `REPORT_K8.md`) |
+| **`K = 8`** | **`6.000x`** | **`11.5416`** | **`certify_pp_k8_tree.py` (`1,133` boxes)** | **`ParkPhamK8.lean` (`10/11` zero-axiom)** |
 
 ## Contents
 
+- **`ParkPhamK8.lean`** (`139L`, standalone zero-import Lean `4.37.1`,
+  `0` errors, **`0` warnings**, `0` `sorry`, `0` `native_decide`): formalizes
+  the core Halving-Tree Legal-Path DP soundness theorem
+  (`halving_tree_dp_sound`), exact budget split `140 + 358 + 2 = 500`,
+  `4 * 40^32 <= 59^32`, 7-term Taylor `rho_0 < 4379/10000`, `f_0 <= 2200/1000`,
+  pure-`Nat` `log2(1.7) > 13/17`, `x_slack = 37/767`, `log2(9.41) < 13/4`, and
+  `J0_tail_all_J_ge_22` (`11/11` std-3 or fewer; **`10/11` depend on ZERO
+  axioms**; `J0_tail_all_J_ge_22` uses std-3).
 - **`certify_pp_k8_tree.py`** + **`cert_pp_k8_tree.json`** + **`REPORT_K8.md`**:
   zero-dependency, **zero-`float`** 60-digit directed-rounding `Decimal`
   certificate proving **`K = 8`** (`6.000x` vs Bell 2023, `K_ln <= 11.5416`)
@@ -75,6 +83,7 @@ then
 ## Reproducing
 
 ```bash
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false ParkPhamK8.lean
 python3 certify_pp_k8_tree.py
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false ParkPhamK9.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false ParkPhamK10.lean
