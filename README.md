@@ -21,6 +21,17 @@ then
   tightens the **full optimal-convergence-rate theorem** for all `l >= 1` and
   all `eps in (0, 1)`.
 
+## Headline Update: `K = 48 -> K = 12 -> K = 10` (`4.800x` vs Bell 2023)
+
+Using **per-level dyadic budgets** (`M_0..M_8` + geometric tail for `j >= 9`,
+`sum = 0.5`) and a **per-level Geometric MGF** (`L_tail = 7.2, theta = 1.7,
+C_prod <= 18.075069728, x_slack >= 0.08261245`), the constant is tightened
+further to **`K <= 10`** (`K_ln <= 14.4270`) for ALL `l >= 1` and ALL
+`eps in (0, 1)` (**`4.800x` reduction** vs Bell E-JC 2023 Thm 3 `K = 48`).
+See `REPORT_K10.md`, `certify_pp_k10.py` (zero-`float`, `557` certified
+boxes: `373` exact `l=2..64` + `184` `J=7..22`, `max_pr_over_eps = 0.99921540`),
+and `cert_pp_k10.json`.
+
 ## Contents
 
 - `ParkPhamK12.lean` (`440L`, standalone zero-import Lean `4.37.1`,
