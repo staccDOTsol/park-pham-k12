@@ -2,6 +2,13 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-29T16:33Z - Add full Halving-Tree DP `certify_pp_k8_fulltree.py` (`K = 8`, `6.000x` verified)
+
+- **Summary:** Added `certify_pp_k8_fulltree.py` + `cert_pp_k8_fulltree.json` closing the Case 1 greedy-path gap for **`K = 8`** (`6.000x` vs Bell 2023, `K_ln <= 11.5416`) using full legal-path Halving-Tree DP across ALL cases (0, 1, 2, 3), `AST_FLOAT_LITERALS: []`, `909` boxes, `max_pr_over_eps = 0.99999137 < 1.0`. Promoted full-tree `K = 8` as the gap-free headline bound and honestly marked `K = 7`'s Case 1 greedy-path status (`#5159`) as an open follow-up in `README.md`. All 25 prior files left byte-for-byte intact.
+- **Added:** `certify_pp_k8_fulltree.py` (`497L`, `21,956B`), `cert_pp_k8_fulltree.json` (`35L`, `681B`).
+- **Updated:** `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`27/27 OK`).
+- **Verification:** Independent zero-nit full-replay double-`PASS` (`77.55s` and `76.49s`, exact match on all math fields, `MISMATCHES: []`).
+
 ## 2026-12-29T15:25Z - Move GitHub Sponsors banner to top of `README.md`
 
 - **Summary:** Moved the one-time/monthly GitHub Sponsors link to line 1 of `README.md`. Zero math, code, JSON, or Lean files modified.
