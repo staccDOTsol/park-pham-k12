@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "float_free": true,
+  "precision_digits": 60,
+  "elapsed_s": 108.66,
+  "theorem": "For all integers l >= 1, q in (0,1), eps in (0,1), and l-bounded non-q-small hypergraph H, if p >= min(1, 9 * q * log2(l / eps)) then Pr[exists S in H, S subseteq X_p] > 1 - eps.",
+  "K_log2": "9",
+  "K_ln_upper": "12.984255368",
+  "prior_best_explicit": "T. Bell (E-JC 2023, arXiv:2210.03691v2 Theorem 3) K = 48 (base-2 log)",
+  "improvement_factor_vs_bell2023": "5.333",
+  "case0_l1": {
+    "exp_4_5_over_ln2_lo": "6.49212768"
+  },
+  "tail_mgf": {
+    "L_tail": "7.0",
+    "theta": "1.8",
+    "C_prod_hi": "28.145395111",
+    "log2_C_hi": "4.81482699",
+    "x_slack_lo": "0.10646470",
+    "J0_threshold": 32,
+    "rhos_0_to_8_hi": [
+      "4.5658e-1",
+      "3.7106e-1",
+      "4.3047e-1",
+      "3.1935e-1",
+      "1.5289e-1",
+      "3.3900e-2",
+      "7.1654e-4",
+      "5.5675e-6",
+      "1.8598e-13"
+    ]
+  },
+  "finite_geom_dp": {
+    "exact_l_range": [
+      2,
+      128
+    ],
+    "dyadic_J_range": [
+      8,
+      31
+    ],
+    "total_certified_boxes": 1308,
+    "max_pr_over_eps": "0.99980290",
+    "worst_box": [
+      "J=8a_222",
+      "0",
+      "1.146842"
+    ]
+  }
+}

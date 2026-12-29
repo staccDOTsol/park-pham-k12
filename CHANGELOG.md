@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
+
+## 2026-12-29T13:53Z - Add `K = 9` (`5.333x` vs Bell 2023) certificate and `ParkPhamK9.lean`
+
+- **Summary:** Added the double-`PASS`ed `K = 9` (`K_ln <= 12.9843`) upgrade for all `l >= 1, eps in (0, 1)`, improving `K = 48 -> 12 -> 10 -> 9` (`5.333x` reduction vs Bell E-JC 2023 Thm 3). All 11 prior audited files left byte-for-byte intact.
+- **Added:** `ParkPhamK9.lean` (`191L`, `7,122B`, zero-import Lean `4.37.1`, `0` errors, `0` warnings, `13/16` zero-axiom, `3/16` std-3), `REPORT_K9.md` (`3,260B`), `certify_pp_k9.py` (`16,765B`, zero-`float` 60-digit directed-rounding `Decimal`, `1,308` boxes, `max_pr_over_eps = 0.99980290`), `cert_pp_k9.json` (`1,186B`), `CHANGELOG.md`.
+- **Updated:** `README.md`, `SHA256SUMS.txt` (`16/16 OK`).
+- **Metric delta:** `K = 10 -> K = 9` (`K_ln: 14.4270 -> 12.9843`, ratio vs Bell 2023: `4.800x -> 5.333x`).
+- **Verification:** Independent double-`PASS` on `certify_pp_k9.py` / `REPORT_K9.md` / `cert_pp_k9.json` and zero-nit double-`PASS` on `ParkPhamK9.lean`.
+
+## 2026-12-29T09:48Z - Add `ParkPhamK10.lean` (`aa7ea88`)
+
+- **Summary:** Added standalone zero-import `ParkPhamK10.lean` (`199L`, `0` errors, `0` warnings, `13/16` zero-axiom, `3/16` std-3) formalizing the core per-level Geometric-MGF and `J >= 24` threshold lemmas for `K = 10`.
+- **Verification:** Independent double-`PASS`.
+
+## 2026-12-29T09:46Z - Add `K = 10` (`4.800x` vs Bell 2023) certificate (`b099bcb`)
+
+- **Summary:** Added `REPORT_K10.md`, `certify_pp_k10.py` (`557` boxes covering `l = 2..64` exact and `J = 7..22`), and `cert_pp_k10.json`.
+- **Verification:** Independent double-`PASS`.
+
+## 2026-12-29T09:40Z - Add `ParkPhamK12.lean`
+
+- **Summary:** Added standalone zero-import `ParkPhamK12.lean` (`440L`, `0` errors, `11/14` zero-axiom, `3/14` std-3) formalizing the core `K = 12` pillars.
+- **Verification:** Independent double-`PASS`.
+
+## 2026-12-29T09:35Z - Initial `K = 12` (`4.000x` vs Bell 2023) release
+
+- **Summary:** Published `ASSUMPTIONS.md`, `REPORT.md`, `certify_pp_k12.py`, `cert_pp_k12.json`, `LICENSE`, `README.md`, and `SHA256SUMS.txt`.
+- **Verification:** Independent double-`PASS`.
