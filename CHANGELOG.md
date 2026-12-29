@@ -2,6 +2,14 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-29T13:59Z - Add `K = 8` (`6.000x` vs Bell 2023) Halving-Tree DP certificate
+
+- **Summary:** Added the zero-defect double-`PASS`ed `K = 8` (`K_ln <= 11.5416`) upgrade for all `l >= 1, eps in (0, 1)`, improving `K = 48 -> 12 -> 10 -> 9 -> 8` (`6.000x` reduction vs Bell E-JC 2023 Thm 3) via the new **Halving-Tree Exact Legal-Path DP**. All 16 prior audited files left byte-for-byte intact.
+- **Added:** `REPORT_K8.md` (`3,722B`), `certify_pp_k8_tree.py` (`23,589B`, zero-`float` 60-digit directed-rounding `Decimal`, `1,133` boxes, `max_pr_over_eps = 0.99990950`, `L_tail = 5.9, theta = 1.7, m0 = 0.14, C_prod <= 9.4056914032, J_0 = 21.2956888 < 22`), `cert_pp_k8_tree.json` (`672B`).
+- **Updated:** `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`19/19 OK`).
+- **Metric delta:** `K = 9 -> K = 8` (`K_ln: 12.9843 -> 11.5416`, ratio vs Bell 2023: `5.333x -> 6.000x`).
+- **Verification:** Independent zero-defect double-`PASS` (full replay, monotonicity & adaptive non-Markovian soundness verified).
+
 ## 2026-12-29T13:53Z - Add `K = 9` (`5.333x` vs Bell 2023) certificate and `ParkPhamK9.lean`
 
 - **Summary:** Added the double-`PASS`ed `K = 9` (`K_ln <= 12.9843`) upgrade for all `l >= 1, eps in (0, 1)`, improving `K = 48 -> 12 -> 10 -> 9` (`5.333x` reduction vs Bell E-JC 2023 Thm 3). All 11 prior audited files left byte-for-byte intact.
