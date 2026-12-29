@@ -23,6 +23,14 @@ then
 
 ## Contents
 
+- `ParkPhamK12.lean` (`440L`, standalone zero-import Lean `4.37.1`,
+  `0` errors, `0` `sorry`, `0` `native_decide`; `1` harmless
+  `exponentiation.threshold` warning on `2000^(8*199)` at L263): formalizes
+  all core combinatorial, binomial, Taylor, MGF, and `I >= 199` tail pillars
+  (`14/14` theorems std-3 or fewer; **`11/14` depend on ZERO axioms**;
+  `prop4_prod_bound`, `mgf_tail_all_I_ge_199`, and `mgf_binom_nat_scaled`
+  use std-3). Header L22-25 nit: comment says `3012/10000` / 5-term Taylor
+  while theorems prove `3013/10000` / 7-term Taylor (`t0..t7`).
 - `certify_pp_k12.py`: zero-dependency, **zero-`float`** Python stdlib `decimal`
   certificate (60-digit precision, explicit `ROUND_FLOOR` / `ROUND_CEILING`
   directed rounding, `~4s` runtime) verifying all cases (`l = 1`, `I = 2`
@@ -38,6 +46,7 @@ then
 ## Reproducing
 
 ```bash
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false ParkPhamK12.lean
 python3 certify_pp_k12.py
 shasum -a 256 -c SHA256SUMS.txt
 ```

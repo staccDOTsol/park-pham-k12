@@ -41,7 +41,9 @@ then
    `B = 12 * (s_max + x) <= 12 * log2(l / eps)`, set `I = max(2, floor(B / 7.5))`
    and `L = B / I`, so `I * L * q = B * q <= p` with zero `floor` loss.
    - If `I = 2`, then `B < 22.5`, forcing `s_max = 1` (`l in {2, 3}`),
-     `x < 7/8`, and `L >= 6`. With exact `S_2(3, 6) = 19/216` and `m_0 = 0.20`,
+     `x < 7/8`, and `L >= 6`. Since `H` is `l`-bounded (`l <= 3`), every
+     `l_{i(t)} <= 3`, so `S_2(l <= 3, L = 6) <= C(3,2)/6^2 + C(3,3)/6^3 = 3/36 + 1/216 = 19/216`
+     (exact `binom(3, 3) = 1`, not the general `binom(2t - 1, t)` bound). With `m_0 = 0.20`,
      `rho <= 0.30119421`, so `Pr[fail] <= 1 - (1 - rho)^2 = 0.51167047 < 2^{-7/8} = 0.54525386 < eps`.
    - If `I >= 3`, then `L >= 7.5`. With `m_0 = 0.164`, both
      `S_2(7.5) / 0.336 < 0.29342774 < 0.294` and `exp(-7.5 * 0.164) < 0.294`.
