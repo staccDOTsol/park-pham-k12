@@ -2,6 +2,12 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-29T15:23Z - Add GitHub Sponsors funding config
+
+- **Summary:** Added `.github/FUNDING.yml` (`github: [staccDOTsol]`) and a 1-line GitHub Sponsors footer in `README.md`. Zero math, code, JSON, or Lean files modified.
+- **Added:** `.github/FUNDING.yml`.
+- **Updated:** `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`24/24 OK`).
+
 ## 2026-12-29T15:16Z - Fix Tran-Vu arXiv citation (`2306.13556` -> `2303.02144`)
 
 - **Summary:** Corrected the Tran and Vu prior-art arXiv identifier across 7 markdown documents from `arXiv:2306.13556` (unrelated Floquet theory paper) to `arXiv:2303.02144` (*A short proof of Kahn-Kalai conjecture*). Zero math, code, JSON, or Lean files modified.
