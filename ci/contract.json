@@ -13,6 +13,7 @@
         "propext"
       ],
       "ParkPhamK7.budget_split_exact": [],
+      "ParkPhamK7.exact_depth_tail_all_J_ge_38": [],
       "ParkPhamK7.geom_tail_ratio_ok": [],
       "ParkPhamK7.halving_tree_dp_sound": [],
       "ParkPhamK7.log2_18_gt_11_13": [],
@@ -601,6 +602,7 @@
       "ParkPham.Statements.cap7": [],
       "ParkPham.Statements.cap8": [],
       "ParkPham.Statements.cap9": [],
+      "ParkPham.Statements.exactDepth7": [],
       "ParkPham.Statements.finite12": [
         "Classical.choice",
         "Quot.sound",
@@ -644,6 +646,18 @@
     }
   },
   "smoke": [
+    {
+      "source": "certify_pp_k7_fulltree_exact.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k7_fulltree_exact.json",
+      "counts": [
+        109,
+        1392,
+        998999986
+      ],
+      "sha256": "34a6df66fb8996725ad9a7347bbe8fb18474fe2ba84cead2ba5039b228c02841"
+    },
     {
       "source": "certify_pp_k7_tree.py",
       "args": [],
@@ -720,7 +734,7 @@
       "source": "ci/replay_tree.py",
       "args": [],
       "stderr": "",
-      "stdout": "Adaptive replay passed: 5 complete ledgers, 5834 boxes\n"
+      "stdout": "Adaptive replay passed: 6 complete ledgers, 7226 boxes\n"
     },
     {
       "source": "ci/replay_k12.py",
@@ -732,7 +746,7 @@
       "source": "ci/regressions.py",
       "args": [],
       "stderr": "",
-      "stdout": "PASS integer enclosures, wide search and 18 rejected certificate mutations\n"
+      "stdout": "PASS integer enclosures, wide search and 24 rejected certificate mutations\n"
     }
   ]
 }

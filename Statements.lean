@@ -15,6 +15,9 @@ namespace ParkPham.Statements
 theorem tail7 : ∀ J : Nat, 43 ≤ J → 11255 ≤ 264 * J :=
   ParkPhamK7.J0_tail_all_J_ge_43
 
+theorem exactDepth7 : ∀ J : Nat, 38 ≤ J → 9979 ≤ 264 * J :=
+  ParkPhamK7.exact_depth_tail_all_J_ge_38
+
 theorem tail8 : ∀ J : Nat, 22 ≤ J → 1795 ≤ 84 * J :=
   ParkPhamK8.J0_tail_all_J_ge_22
 

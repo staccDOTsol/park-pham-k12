@@ -1,4 +1,4 @@
-# Coverage proof for the five adaptive tree certificates
+# Coverage proof for the six adaptive tree certificates
 
 The common [sampling argument](ASSUMPTIONS.md) reduces the claim at a given
 K to a deadline bound. The [uniform K = 12 proof](REPORT.md) is separate.
@@ -10,11 +10,14 @@ success. All bounds below hold conditionally on the entire history.
 
 Write `x = log₂(1/eps) > 0`. This is a bijection with `0 < eps < 1` by
 `eps = 2^(−x)`. Rank one follows from `K/2 > ln 2`. For larger ranks
-`J = ceil(log₂ l)`, so `2^(J−1) < l ≤ 2^J`. The infinite-rank proof
-begins at J₀. The finite partition ends at exactly `N = 2^(J₀−1)`.
+the infinite-rank proof begins at J₀. The exact-depth profile uses
+`J = bit_length(l)`, so `2^(J−1) ≤ l < 2^J` and the last finite rank
+is `N = 2^(J₀−1) − 1`. The other five use `J = ceil(log₂ l)`, so
+`2^(J−1) < l ≤ 2^J` and `N = 2^(J₀−1)`.
 
 | Profile | Individual roots | First grouped ranks | J₀ | Groups | With x endpoint zero | Boxes |
 |---|---|---|---:|---:|---:|---:|
+| k7_fulltree_exact | 2…79 | 80…127 | 38 | 109 | 0 | 1,392 |
 | k7_tree | 2…265 | 266…511 | 43 | 299 | 6 | 3,536 |
 | k8_fulltree | 2…64 | 65…127 | 22 | 79 | 4 | 500 |
 | k8_tree | 2…128 | 129…255 | 22 | 142 | 4 | 884 |
@@ -23,7 +26,8 @@ begins at J₀. The finite partition ends at exactly `N = 2^(J₀−1)`.
 
 For the next uncovered integer `lo`, each grouped interval ends at
 `hi = min(N, 2^d − 1)` with `d = bit_length(lo)`. The next start is
-`hi+1`. This gives disjoint coverage through the final singleton `[N,N]`.
+`hi+1`. This gives disjoint coverage through N, ending with
+`[2^36,2^37−1]` for exact depth and `[N,N]` for the other profiles.
 These finite groups use **floor** log levels. In particular 128 begins a
 new level. Every step to a positive child strictly reduces bit length.
 Thus any trajectory from an interval with `d = bit_length(hi)` has at
@@ -49,8 +53,10 @@ though eps = 1 is excluded. No interpolation or sampling argument is used.
 
 ## Path budget
 
-Write `E_i = Σ_{t>i/2} binom(i,t) L^(−t)` through t = i, `w_i = sqrt(E_i)`
-for i ≥ 2 and `w_0 = w_1 = 0`. Put
+Write `E_i = Σ_{t>i/2} binom(i,t) L^(−t)` through t = i, `w_i = E_i^α`
+for i ≥ 2 and `w_0 = w_1 = 0`. Use α = 29/50 for the four
+`k7_fulltree_exact` blocks spanning 80…1023, and α = 1/2 elsewhere,
+including both analytic tails. Put
 
 ```
 D_0 = D_1 = 0
@@ -62,7 +68,7 @@ For an individual root use `S = D_lo`. Only the root and integers up
 through its half can occur. For grouped finite boxes use
 `S = max_{i=0…63} D_i`. Put `rem = 1/2 − m0 − mh > 0`, with mh = 0
 at individual roots. Allocate `rem w_i / S` at each low rank i ≥ 2.
-The total is at most rem, and Markov gives retry bound `w_i S / rem`.
+The total is at most rem, and Markov gives retry bound `E_i^(1−α) S / rem`.
 Upper enclosures of the two factors suffice. The singleton bound is
 `exp(−L m0)`. No argument orders ranks by parity or presumes that a
 largest child maximizes the loss.
@@ -78,6 +84,13 @@ H_j = (4/L)^(2^(j−1)+1) / (2 (1 − 4/L)).
 Indeed `t ≥ 2^(j−1)+1` and `i ≤ 2t−1`, giving
 `binom(i,t) ≤ binom(2t−1,t) ≤ 4^t/2`. Summing a geometric series
 gives `E_i ≤ H_j`, so the high retry bound is H_j divided by its budget.
+
+For the four groups with α = 29/50, replace H_j through j = 8
+by the maximum of E_i over all ranks in the level. Only the initial
+level of 80…127 starts at 80. From higher roots, rank 64 is a legal
+descendant, so the maximum for level 6 covers 64…127. Level 9
+still uses H_9. These choices are sufficient witnesses for this
+partition and imply no optimality.
 
 ## Adaptive deadline
 
@@ -165,7 +178,14 @@ thresholds, clipped at zero. Replay checks the inequality there and its
 failure one grid point earlier when positive. The shared row's J field
 is zero because it is used only within finite groups.
 
-For J ≥ J₀ use only the corresponding K row, `h = J−1`, `d = J+1`.
+For J ≥ J₀ use only the corresponding K row and `h = J−1`.
+For exact depth, `d = J`, including a possible singleton. The test
+at x = 0 reduces to `(c−1)J ≥ 1+c+u/v`, or `264 J ≥ 9979` for K = 7.
+[ParkPhamK7.lean](ParkPhamK7.lean) checks this for J ≥ 38. This uses
+the same product as the other K = 7 profile. Its arithmetic bounds
+every legal path regardless of the convention used to count steps.
+
+For the other profiles take `d = J+1`.
 The test at x = 0 reduces to `(c−1)J ≥ 2+c+u/v`. Here c > 1.
 [Spec.lean](Spec.lean) checks the comparisons by integer powers and
 proves the threshold from J₀ onward. In particular the tighter
@@ -191,8 +211,14 @@ All proof comparisons are independent of machine floating point.
   multiplying by 2z on entry to even i, or by `2i/(i+1)` on entry
   to odd i. Maintain both lower and upper integers at scale R²,
   subtracting only the lower integer. For high levels compute the
-  power in H_j by upward squaring. An upper integer e for R²E gives
-  `isqrt(e−1)+1` as an upper integer for Rw.
+  power in H_j by upward squaring. For α = 1/2 an upper integer e
+  for R²E gives `isqrt(e−1)+1` as an upper integer for Rw.
+* For α = 29/50, Decimal proposes an integer W. Require W > 1 and
+  `(W−1)^50 R^8 < e^29 ≤ W^50 R^8` with exact integers. Then W
+  bounds `R (e/R²)^α` above, and `ceil(e/(W−1))` bounds
+  `R (e/R²)^(1−α)` above. Both powers are increasing in the loss.
+  Replay independently encloses each power by widening ln upward,
+  multiplying by the positive exponent upward and widening exp upward.
 * For singleton miss probability reciprocate a positive Taylor lower
   sum for `exp(L m0)`, flooring terms at scale R through degree 40
   or the first zero. Omitted terms are nonnegative. Round retry bounds

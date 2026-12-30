@@ -85,6 +85,13 @@ theorem J0_tail_all_J_ge_43 :
   intro J hJ
   omega
 
+/-- For J = bit_length(l), there are at most J positive ranks.
+    With c = 35/29, u = 19/4 and v = 11/13, clearing denominators
+    in (c - 1) J ≥ 1 + c + u/v gives 264 J ≥ 9979. -/
+theorem exact_depth_tail_all_J_ge_38 (J : Nat) (hJ : 38 ≤ J) :
+    64 * 44 + 247 * 29 ≤ 264 * J :=
+  Nat.le_trans (by decide : 64 * 44 + 247 * 29 ≤ 264 * 38) (Nat.mul_le_mul_left _ hJ)
+
 /-- Theorem 9: General Halving-Tree DP soundness (self-contained). -/
 def isLegalPath : Nat -> List Nat -> Prop
   | _, [] => True

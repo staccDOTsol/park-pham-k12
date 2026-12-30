@@ -35,9 +35,11 @@ SPEC = {
     10: [10, 7200, 1700, 130, 1, 1819, 23, 19, 25, 21, 5, 45, 125, 95, 60, 32, 8, 3, 1],
 }
 PROFILES = {
+    'k7_fulltree_exact': (7, 79),
     'k7_tree': (7, 265), 'k8_fulltree': (8, 64), 'k8_tree': (8, 128),
     'k9': (9, 128), 'k10': (10, 64),
 }
+DEPTH_SPEC = [7, 5800, 1800, 140, 4, 2630, 38, 11, 13, 19, 4, 356]
 NATURAL = {7: '10.0989', 8: '11.5416', 9: '12.9843', 10: '14.4270'}
 X_SPEC = [7, 7500, 2600, 190, 2, 799, 0, 11, 8, 3, 1, 308]
 
@@ -99,20 +101,26 @@ def singleton_rate(length, mass):
     return DOWN.multiply(length, mass).copy_negate().exp().next_plus()
 
 
-def low_rates(costs, ranks, mass, exact):
+def low_rates(costs, ranks, mass, exact, *, power_split=False):
     # If the root rank is fixed, only it and [0, floor(root/2)] are needed.
     # For a range, all initial low ranks are possible. In either case the
     # children of n occupy contiguous positions 0..floor(n/2) in the table.
-    weights = [cost.sqrt().next_plus() for cost in costs]
+    if power_split:
+        # Both powers are increasing. Bound E / E^0.58 as E^0.42 directly.
+        logs = [cost.ln().next_plus() for cost in costs]
+        weights = [(value * D('0.58')).exp().next_plus() for value in logs]
+        prices = [(value * D('0.42')).exp().next_plus() for value in logs]
+    else:
+        weights = prices = [cost.sqrt().next_plus() for cost in costs]
     sums = [ZERO, ZERO]
     for rank, weight in zip(ranks, weights):
         sums.append(weight + max(sums[:rank // 2 + 1]))
     norm = sums[-1] if exact else max(sums)
-    return [norm * w / mass for w in weights]
+    return [norm * price / mass for price in prices]
 
 
-def verify_tail(tail, k, supplementary=False):
-    row = X_SPEC if supplementary else SPEC[k]
+def verify_tail(tail, k, supplementary=False, *, depth=False):
+    row = X_SPEC if supplementary else DEPTH_SPEC if depth else SPEC[k]
     check(set(tail) == {'spec', 'C_hi'} and tail['spec'] == row
           and all(type(n) is int for n in tail['spec']), 'wrong tail specification')
     _, l, th, m0, mh, cap, j0, vn, vd, un, ud, *low = row
@@ -124,7 +132,8 @@ def verify_tail(tail, k, supplementary=False):
     rate, v, u = Q(1000 * row[0], l), Q(vn, vd), Q(un, ud)
     check(rate > 1 / v, 'tail does not improve with x')
     if not supplementary:
-        check(rate > 1 and (rate - 1) * j0 >= 2 + rate + u / v,
+        levels = j0 if depth else j0 + 1
+        check(rate > 1 and v * (rate * (j0 - 1) - levels - 1) >= u,
               'tail must cover all x >= 0, J >= J0')
     length, theta = D(l) / 1000, D(th) / 1000
     r0 = singleton_rate(length, D(m0) / 1000)
@@ -176,11 +185,11 @@ def verify_tail(tail, k, supplementary=False):
     return rate, v, u
 
 
-def failure(length, rounds, m0, mh, rank, exact):
+def failure(length, rounds, m0, mh, rank, exact, *, tight_lo=None):
     """Time-major maximization of failure, over every legal adaptive child."""
     ranks = [*range(2, rank // 2 + 1), rank] if exact else list(range(2, 64))
     mass = D(5000 - m0 - mh) / 10000
-    rates = low_rates(losses(length, ranks), ranks, mass, exact)
+    rates = low_rates(losses(length, ranks), ranks, mass, exact, power_split=tight_lo is not None)
     r0 = singleton_rate(length, D(m0) / 10000)
     check(max(rates + [r0]) < 1, 'invalid retry rate')
     # Use the upper rate as the parameter of the dominating geometric
@@ -201,7 +210,12 @@ def failure(length, rounds, m0, mh, rank, exact):
     # Only after maximizing low-state failures for each remaining time
     # do we prepend the high levels. A skipped level is padded by a wait.
     for j in range(6, rank.bit_length()):
-        r = envelope(length, j - 1) * (1 << (j - 5)) * 10000 / mh
+        if tight_lo is not None and j <= 8:
+            first = tight_lo if rank < (1 << (j + 1)) else 1 << j
+            loss = max(losses(length, range(first, 1 << (j + 1))))
+        else:
+            loss = envelope(length, j - 1)
+        r = loss * (1 << (j - 5)) * 10000 / mh
         check(r < 1, f'invalid high rate at level {j}')
         series = [ONE]
         for value in worst[:-1]:
@@ -217,14 +231,16 @@ def verify_ledger(data, profile):
 
 def replay(data, profile):
     k, last_exact = PROFILES[profile]
-    j0 = SPEC[k][6]
+    depth = profile == 'k7_fulltree_exact'
+    j0 = DEPTH_SPEC[6] if depth else SPEC[k][6]
     check(set(data) == {'K', 'K_ln_upper', 'J0', 'profile', 'ok', 'tail', 'x_tail', 'groups',
                         'total_boxes', 'max_ratio_hi'}, 'unexpected ledger fields')
     check(data['ok'] is True and data['profile'] == profile and data['K'] == k
           and data['J0'] == j0 and data['K_ln_upper'] == NATURAL[k], 'incorrect metadata')
     check(k / LOG2_LO <= D(NATURAL[k]) and k > 2 * LOG2_HI, 'natural log or rank-one bound')
-    tails = [verify_tail(data['tail'], k), verify_tail(data['x_tail'], k, True)]
-    stop = 1 << (j0 - 1)
+    tails = [verify_tail(data['tail'], k, depth=depth), verify_tail(data['x_tail'], k, True)]
+    # For bit length J0, the power of two itself is already in the rank tail.
+    stop = (1 << (j0 - 1)) - 1 if depth else 1 << (j0 - 1)
     next_rank, total, worst = 2, 0, 0
     check(isinstance(data['groups'], list), 'missing rank partition')
     for group in data['groups']:
@@ -255,7 +271,8 @@ def replay(data, profile):
                   f'invalid budgets at rank {lo}')
             check(0 < rounds <= k * (log + a) // GRID, f'invalid round count at rank {lo}')
             length = DOWN.divide(k * (log + a), GRID * rounds)
-            value = failure(length, rounds, m0, mh, hi, exact)
+            tight_lo = lo if depth and 80 <= lo < 1024 else None
+            value = failure(length, rounds, m0, mh, hi, exact, tight_lo=tight_lo)
             ratio = value * (b * LOG2_HI / GRID).exp().next_plus()
             # Demand the same serialized ceiling from the independent
             # enclosure, including the strict comparison at the far endpoint.
@@ -277,7 +294,7 @@ def main():
     for profile in PROFILES:
         ledger = read_ledger(Path(f'cert_pp_{profile}.json'))
         total += verify_ledger(ledger, profile)
-    print(f'Adaptive replay passed: 5 complete ledgers, {total} boxes')
+    print(f'Adaptive replay passed: {len(PROFILES)} complete ledgers, {total} boxes')
 
 
 if __name__ == '__main__':

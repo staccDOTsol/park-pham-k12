@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from time import monotonic_ns
 
 PIN = 'leanprover/lean4:v4.37.1'
 CONTRACT = 'ci/contract.json'
@@ -50,7 +51,7 @@ def integrity():
     missing = files - listed - {'SHA256SUMS.txt'}
     require(not missing, f'unlisted files {sorted(missing)}')
     require({WORKFLOW, CONTRACT, 'ci/verify.py', 'lean-toolchain'} <= listed, 'gate files missing')
-    subprocess.run(['shasum', '-a', '256', '-c', 'SHA256SUMS.txt'], check=True)
+    subprocess.run(['shasum', '-a', '256', '--strict', '-c', 'SHA256SUMS.txt'], check=True)
     return listed
 
 
@@ -134,10 +135,11 @@ def parse(data):
 
 
 def run(src, work, args):
+    start = monotonic_ns()
     result = subprocess.run([sys.executable, '-I', '-B', src, *args], cwd=work,
                             stdin=subprocess.DEVNULL, capture_output=True, timeout=1200)
     print(src, 'exit', result.returncode, 'stdout bytes', len(result.stdout),
-          'stderr bytes', len(result.stderr), flush=True)
+          'stderr bytes', len(result.stderr), 'ms', (monotonic_ns() - start) // 1000000, flush=True)
     require(result.returncode == 0 and not result.stderr and result.stdout.strip(),
             f'{src} failed: {(result.stdout + result.stderr)[-2000:]!r}')
     return result.stdout
@@ -152,17 +154,26 @@ def smoke(tests, files, temp):
     outputs = {f for f in files if f.endswith('.json')} - {CONTRACT}
     fresh = temp / 'fresh'
     fresh.mkdir()
-    ledgers = {}
+    generators, replays = [], []
+    expected = set()
     for test in tests:
         src = test['source']
         require(test['args'] == [] and test['stderr'] == '', f'invalid invocation {src}')
         if not src.startswith('certify_pp_'):
+            require(set(test) == {'source', 'args', 'stdout', 'stderr'}, f'bad replay rule {src}')
+            replays.append(test)
             continue
         require(set(test) == {'source', 'args', 'stderr', 'certificate', 'sha256', 'counts'},
                 f'bad generation rule {src}')
         name = test['certificate']
         require(name == src.replace('certify_', 'cert_')[:-3] + '.json'
-                and name in outputs and name not in ledgers, f'bad output {name}')
+                and name in outputs and name not in expected, f'bad output {name}')
+        expected.add(name)
+        generators.append(test)
+    require(expected == outputs and len(outputs) == 7, 'missing certificate')
+
+    def generate(test):
+        src, name = test['source'], test['certificate']
         work = temp / Path(src).stem
         work.mkdir()
         shutil.copyfile(src, work / src)
@@ -180,34 +191,40 @@ def smoke(tests, files, temp):
             counts = [len(data['groups']), sum(len(g['boxes']) for g in data['groups']),
                       max(b[-1] for g in data['groups'] for b in g['boxes'])]
         require(counts == test['counts'] and all(n > 0 for n in counts), f'{name} counts {counts}')
-        ledgers[name] = data
         (fresh / name).write_bytes(raw)
         print(name, 'byte-identical', counts, flush=True)
-    require(set(ledgers) == outputs and len(outputs) == 6, 'missing certificate')
-    for test in tests:
+        return name, data
+
+    def replay(test):
         src = test['source']
-        if src.startswith('certify_pp_'):
-            continue
-        require(set(test) == {'source', 'args', 'stdout', 'stderr'}, f'bad replay rule {src}')
         data = run(str(ROOT / src), fresh, test['args']).decode('utf-8')
-        require(re.fullmatch(test['stdout'], data), f'{src} unexpected stdout {data[:1000]!r}')
+        require(data == test['stdout'], f'{src} unexpected stdout {data[:1000]!r}')
         print(data, end='', flush=True)
+
+    # Each generator has its own empty workspace. Finish and validate every
+    # output before the read-only replays can see the fresh ledgers.
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        ledgers = dict(workers.map(generate, generators))
+        list(workers.map(replay, replays))
     return ledgers
 
 
 def bind(params, ledgers):
     specs, products = params
-    require([row[0] for row in specs] == [7, 8, 9, 10, 12, 7] and len(products) == 5,
+    require([row[0] for row in specs] == [7, 8, 9, 10, 12, 7, 7] and len(products) == 5,
             'incomplete Lean parameters')
     for name, data in ledgers.items():
         if name == 'cert_pp_k12.json':
             require(data['spec'] == specs[4], 'K12 Lean parameter mismatch')
         else:
-            i = data['K'] - 7
-            require(data['tail'] == {'spec': specs[i], 'C_hi': products[i]}
+            product = data['K'] - 7
+            # The exact-depth partition has its own threshold, but shares
+            # the K=7 product arithmetic with the ceil-log partition.
+            row = 6 if name == 'cert_pp_k7_fulltree_exact.json' else product
+            require(data['tail'] == {'spec': specs[row], 'C_hi': products[product]}
                     and data['x_tail'] == {'spec': specs[5], 'C_hi': products[4]},
                     f'{name} Lean parameters or product differ')
-    print('All six ledgers match compiled Lean parameters and product bounds.', flush=True)
+    print(f'All {len(ledgers)} ledgers match compiled Lean parameters and product bounds.', flush=True)
 
 
 def main():

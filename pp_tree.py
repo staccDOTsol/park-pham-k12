@@ -3,6 +3,7 @@
 See COVERAGE.md for the reduction, scale conventions and infinite tails.
 This module never reads a stored certificate or opens an output file.
 """
+from decimal import Context, Decimal, ROUND_CEILING
 from fractions import Fraction as F
 from math import isqrt, ceil
 import json
@@ -15,7 +16,8 @@ GRID = 1 << 16
 RATE_BITS = 96
 R = 1 << RATE_BITS
 BOUND = 10**9
-PROFILES = {"k7_tree": (7, 265), "k8_tree": (8, 128), "k8_fulltree": (8, 64),
+PROFILES = {"k7_fulltree_exact": (7, 79), "k7_tree": (7, 265),
+            "k8_tree": (8, 128), "k8_fulltree": (8, 64),
             "k9": (9, 128), "k10": (10, 64)}
 SPEC = {
     7: [7, 5800, 1800, 140, 4, 2630, 43, 11, 13, 19, 4, 356],
@@ -23,6 +25,9 @@ SPEC = {
     9: [9, 7000, 1800, 112, 1, 2833, 32, 11, 13, 29, 6, 55, 149, 98, 54, 20, 8, 2, 1],
     10: [10, 7200, 1700, 130, 1, 1819, 23, 19, 25, 21, 5, 45, 125, 95, 60, 32, 8, 3, 1],
 }
+# Same product as SPEC[7]. Here J counts positive ranks including the
+# singleton, so the threshold needs just one extra round for flooring.
+DEPTH_SPEC = [*SPEC[7][:6], 38, *SPEC[7][7:]]
 X_SPEC = [7, 7500, 2600, 190, 2, 799, 0, 11, 8, 3, 1, 308]
 LN_BOUNDS = {7: "10.0989", 8: "11.5416", 9: "12.9843", 10: "14.4270"}
 
@@ -116,13 +121,29 @@ def envelope(j, num, den):
     return up(z * 2*den, num - 4*den)
 
 
-def weights(es, exact):
-    ws = [0, 0] + [isqrt(e - 1) + 1 for e in es[2:]]
+def split_loss(e):
+    """Enclose R*E^0.58 and R*E^0.42 for E=e/R^2 using integer powers."""
+    # Decimal proposes a ceiling only. Check the bracket exactly before
+    # using its lower endpoint to divide the loss by the path weight.
+    ctx = Context(prec=40, rounding=ROUND_CEILING)
+    estimate = ctx.multiply(R, ctx.power(ctx.divide(e, R*R), Decimal("0.58")))
+    w = int(ctx.to_integral_value(estimate))
+    check(w > 1 and (w-1)**50 * R**8 < e**29 <= w**50 * R**8, "power bracket")
+    return w, up(e, w-1)
+
+
+def weights(es, exact, *, power_split=False):
+    """Return the retry costs E^(1-alpha) and the path norm for E^alpha."""
+    if power_split:
+        pairs = [(0, 0), (0, 0)] + [split_loss(e) for e in es[2:]]
+        ws, costs = zip(*pairs)
+    else:
+        ws = costs = [0, 0] + [isqrt(e - 1) + 1 for e in es[2:]]
     prefix = [0, 0]
     for i in range(2, len(ws)):
         path = ws[i] + prefix[i//2]
         prefix.append(max(prefix[-1], path))
-    return ws, path if exact else prefix[-1]
+    return costs, path if exact else prefix[-1]
 
 
 def tail(row):
@@ -131,7 +152,8 @@ def tail(row):
     v, u, c = F(vn, vd), F(un, ud), F(1000*k, L)
     check(m0 + mh + sum(budgets) == 500, "tail budget")
     check(F(th, 1000)**vd > 2**vn and F(cap, 100)**ud < 2**un, "tail logs")
-    check(c > 1/v and (row == X_SPEC or (c-1)*j0 >= 2 + c + u/v), "tail threshold")
+    offset = 1 if row == DEPTH_SPEC else 2
+    check(c > 1/v and (row == X_SPEC or (c-1)*j0 >= offset + c + u/v), "tail threshold")
     # ln 2 = 2 atanh(1/3), truncate below.
     ln_lo = sum(F(2, (2*i+1)*3**(2*i+1)) for i in range(10))
     check(F(LN_BOUNDS[k])*ln_lo >= k and k > 2, "log units or singleton")
@@ -178,11 +200,11 @@ def step(prev, r, one):
     return out
 
 
-def failure(ws, s, highs, r0, rem, rounds, exact, one):
+def failure(costs, s, highs, r0, rem, rounds, exact, one):
     """Upper failure table. Prefix maxima are taken separately at EVERY t."""
     denom = rem * R
-    rates = [up(w*s*10000, denom) for w in ws]
-    n = len(ws)-1
+    rates = [up(cost*s*10000, denom) for cost in costs]
+    n = len(costs)-1
     last = n//2 if exact else n
     if max(rates[:last+1] + [rates[n], r0] + highs) >= R:
         return one
@@ -199,7 +221,7 @@ def failure(ws, s, highs, r0, rem, rounds, exact, one):
     return row[-1]
 
 
-def witness(k, lo, hi, exact, log, a, *, wide_only=False):
+def witness(k, lo, hi, exact, log, a, *, tight_high=False, wide_only=False):
     num = k*(log+a)
     d = hi.bit_length()
     bits = a//GRID + 112
@@ -222,15 +244,26 @@ def witness(k, lo, hi, exact, log, a, *, wide_only=False):
             den = GRID*rounds
             if not exact and num <= 4*den:
                 continue
-            high = [] if exact else [envelope(j, num, den) for j in range(6, d)]
-            ws, s = weights(losses(hi if exact else 63, num, den), exact)
+            if tight_high:
+                # Only the initial block may start above a power of two.
+                # Lower blocks must admit every child, including rank 64.
+                es = losses(min(hi, 511), num, den)
+                high = []
+                for j in range(6, d):
+                    start = lo if j == d-1 else 1 << j
+                    high.append(max(es[start:1 << (j+1)]) if j < 9 else envelope(j, num, den))
+                es = es[:64]
+            else:
+                high = [] if exact else [envelope(j, num, den) for j in range(6, d)]
+                es = losses(hi if exact else 63, num, den)
+            costs, s = weights(es, exact, power_split=tight_high)
             for mh in ([0] if exact else budgets):
                 highs = [up((e*10000) << (j+1), R*mh) for j, e in enumerate(high)]
                 if any(r >= R for r in highs):
                     continue
                 for m0 in reserves:
                     r0 = singleton(num*m0, den*10000)
-                    f = failure(ws, s, highs, r0, 5000-m0-mh, rounds, exact, one)
+                    f = failure(costs, s, highs, r0, 5000-m0-mh, rounds, exact, one)
                     if f < best:
                         best = f
                         found = (rounds, m0, mh)
@@ -242,14 +275,14 @@ def witness(k, lo, hi, exact, log, a, *, wide_only=False):
     return best, bits, found
 
 
-def group(k, lo, hi, exact, tails):
+def group(k, lo, hi, exact, tails, *, tight_high=False):
     log = log_floor(lo)
     end = max(0, min(ceil(((hi.bit_length()+1+u/v)*GRID-c*log)/(c-1/v))
                      for _, c, u, v in tails))
     boxes = []
     a = 0
     while a < end:
-        f, bits, (rounds, m0, mh) = witness(k, lo, hi, exact, log, a)
+        f, bits, (rounds, m0, mh) = witness(k, lo, hi, exact, log, a, tight_high=tight_high)
 
         def ratio(b):
             return up((f*BOUND*R) << (b//GRID), eps_mantissa(b) << bits)
@@ -272,14 +305,17 @@ def group(k, lo, hi, exact, tails):
 
 def generate(profile):
     k, last = PROFILES[profile]
-    tails = tail(SPEC[k]), tail(X_SPEC)
-    j0 = SPEC[k][6]
+    depth = profile == "k7_fulltree_exact"
+    row = DEPTH_SPEC if depth else SPEC[k]
+    tails = tail(row), tail(X_SPEC)
+    j0 = row[6]
     groups = []
     lo = 2
-    stop = 1 << (j0-1)
+    stop = (1 << (j0-1)) - int(depth)
     while lo <= stop:
         hi = lo if lo <= last else min(stop, (1 << lo.bit_length())-1)
-        groups.append(group(k, lo, hi, lo <= last, tails))
+        groups.append(group(k, lo, hi, lo <= last, tails,
+                            tight_high=depth and lo > last and hi.bit_length() <= 10))
         lo = hi+1
     ratios = [box[-1] for g in groups for box in g["boxes"]]
     check(ratios and max(ratios) < BOUND and lo == stop+1, "incomplete coverage")

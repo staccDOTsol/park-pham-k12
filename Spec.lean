@@ -21,8 +21,15 @@ structure Tail where
   b : Nat
   low : List Nat  -- remaining reserves in thousandths
 
+def k7Tail : Tail :=
+  ⟨7, 5800, 1800, 140, 4, 2630, 43, 11, 13, 19, 4, [356]⟩
+
+/-- The same product applies at exact depth J = bit_length(l).
+    Its rank cutoff uses the separate inequality in ParkPhamK7. -/
+def exactDepthTail : Tail := { k7Tail with first := 38 }
+
 def tails : List Tail :=
-  [⟨7, 5800, 1800, 140, 4, 2630, 43, 11, 13, 19, 4, [356]⟩,
+  [k7Tail,
    ⟨8, 5900, 1700, 140, 2, 941, 22, 13, 17, 13, 4, [358]⟩,
    ⟨9, 7000, 1800, 112, 1, 2833, 32, 11, 13, 29, 6, [55,149,98,54,20,8,2,1]⟩,
    ⟨10, 7200, 1700, 130, 1, 1819, 23, 19, 25, 21, 5, [45,125,95,60,32,8,3,1]⟩]
@@ -39,7 +46,8 @@ def xTail : Tail :=
 in thousandths, its retry fraction, the general price, reserve and retry
 fraction, first tail I and the price/K fraction. -/
 def spec : List (List Nat) :=
-  tails.map Tail.row ++ [[12,6000,200,3013,10000,7500,164,294,1000,199,5,8], xTail.row]
+  tails.map Tail.row ++
+    [[12,6000,200,3013,10000,7500,164,294,1000,199,5,8], xTail.row, exactDepthTail.row]
 
 /-- Clear denominators in
 (K/L − 1) J ≥ 2 + K/L + (a/b)/(n/d). -/

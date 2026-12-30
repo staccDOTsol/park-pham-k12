@@ -1,4 +1,7 @@
-# Park–Pham P0 backfill result
+# Park–Pham P0 backfill result (historical)
+
+This report describes the six certificates at the P0 backfill.
+See the [current verification scope](README.md) for subsequent changes.
 
 **Local verification passed** with `python3 -I -B ci/verify.py` on
 macOS arm64, Python 3.14.8 and Lean 4.37.1. The base revision is
@@ -41,8 +44,8 @@ ceilings to the fresh certificates.
   for each remaining time before applying the high-level waits.
   [COVERAGE.md](COVERAGE.md) proves the partitions, interval and
   infinite-tail inequalities, budget validity and adaptive induction.
-  K = 7 now has a full adaptive ledger. The project headline remains
-  K = 8. The new partitions and price choices supersede the historical
+  The K = 7 adaptive ledger uses the J ≥ 43 tail. The revised
+  partitions and price choices supersede the historical
   box counts. No historical success summary was used as an input.
 * **Lean alignment.** [Products.lean](Products.lean) checks all five
   product enclosures in the kernel. K = 10 now covers J = 23 and
