@@ -1,0 +1,738 @@
+{
+  "proofs": {
+    "ParkPhamK7.lean": {
+      "ParkPhamK7.C_prod_log2_lt_19_4": [],
+      "ParkPhamK7.J0_tail_all_J_ge_43": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK7.J0_tail_all_J_ge_43._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK7.budget_split_exact": [],
+      "ParkPhamK7.geom_tail_ratio_ok": [],
+      "ParkPhamK7.halving_tree_dp_sound": [],
+      "ParkPhamK7.log2_18_gt_11_13": [],
+      "ParkPhamK7.rho_0_taylor_lt": [],
+      "ParkPhamK7.rho_0_taylor_terms_lb": [],
+      "ParkPhamK7.x_slack_positive_exact": [],
+      "ParkPhamK7.x_slack_rational_exact": []
+    },
+    "ParkPhamK8.lean": {
+      "ParkPhamK8.C_prod_log2_lt_13_4": [],
+      "ParkPhamK8.J0_tail_all_J_ge_22": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK8.J0_tail_all_J_ge_22._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK8.budget_split_exact": [],
+      "ParkPhamK8.f0_mgf_factor_lt": [],
+      "ParkPhamK8.geom_tail_ratio_ok": [],
+      "ParkPhamK8.halving_tree_dp_sound": [],
+      "ParkPhamK8.log2_17_gt_13_17": [],
+      "ParkPhamK8.rho_0_taylor_lt": [],
+      "ParkPhamK8.rho_0_taylor_terms_lb": [],
+      "ParkPhamK8.x_slack_positive_exact": [],
+      "ParkPhamK8.x_slack_rational_exact": []
+    },
+    "ParkPhamK9.lean": {
+      "ParkPhamK9.C_prod_log2_lt_29_6": [],
+      "ParkPhamK9.J0_tail_all_J_ge_32": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK9.J0_tail_all_J_ge_32._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK9.budgets_sum_exact": [],
+      "ParkPhamK9.fact.match_1.congr_eq_1": [],
+      "ParkPhamK9.fact.match_1.congr_eq_2": [],
+      "ParkPhamK9.geomSeries.eq_1": [],
+      "ParkPhamK9.geomSeries.eq_2": [],
+      "ParkPhamK9.geomSeries.eq_def": [],
+      "ParkPhamK9.geomSeries_mul_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK9.geomSeries_mul_le._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK9.geomSeries_telescope": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK9.geomSeries_telescope._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK9.geom_tail_ratio_ok": [],
+      "ParkPhamK9.log2_18_gt_11_13": [],
+      "ParkPhamK9.mgf_C_prod_lt_2833_100": [],
+      "ParkPhamK9.mgf_factors_exact": [],
+      "ParkPhamK9.rho_0_taylor_lt": [],
+      "ParkPhamK9.rho_0_taylor_terms_lb": [],
+      "ParkPhamK9.rho_1_lt": [],
+      "ParkPhamK9.rho_2_exact_nums": [],
+      "ParkPhamK9.rho_2_lt": [],
+      "ParkPhamK9.x_slack_positive_exact": [],
+      "ParkPhamK9.x_slack_rational_exact": [],
+      "_private.ParkPhamK9.0.ParkPhamK9.fact.match_1.eq_1": [],
+      "_private.ParkPhamK9.0.ParkPhamK9.fact.match_1.eq_2": []
+    },
+    "ParkPhamK10.lean": {
+      "ParkPhamK10.C_prod_log2_lt_17_4": [],
+      "ParkPhamK10.C_prod_log2_lt_21_5": [],
+      "ParkPhamK10.J0_tail_all_J_ge_23": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.J0_tail_all_J_ge_23._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.J0_tail_all_J_ge_24": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.J0_tail_all_J_ge_24._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.budgets_sum_exact": [],
+      "ParkPhamK10.fact.match_1.congr_eq_1": [],
+      "ParkPhamK10.fact.match_1.congr_eq_2": [],
+      "ParkPhamK10.geomSeries.eq_1": [],
+      "ParkPhamK10.geomSeries.eq_2": [],
+      "ParkPhamK10.geomSeries.eq_def": [],
+      "ParkPhamK10.geomSeries_mul_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.geomSeries_mul_le._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.geomSeries_telescope": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.geomSeries_telescope._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK10.geom_tail_ratio_ok": [],
+      "ParkPhamK10.log2_17_gt_19_25": [],
+      "ParkPhamK10.mgf_C_prod_lt_1819_100": [],
+      "ParkPhamK10.mgf_factors_exact": [],
+      "ParkPhamK10.rho_0_taylor_lt": [],
+      "ParkPhamK10.rho_0_taylor_terms_lb": [],
+      "ParkPhamK10.rho_1_lt": [],
+      "ParkPhamK10.rho_2_exact_nums": [],
+      "ParkPhamK10.rho_2_lt": [],
+      "ParkPhamK10.x_slack_positive_exact": [],
+      "ParkPhamK10.x_slack_rational_exact": [],
+      "_private.ParkPhamK10.0.ParkPhamK10.fact.match_1.eq_1": [],
+      "_private.ParkPhamK10.0.ParkPhamK10.fact.match_1.eq_2": []
+    },
+    "ParkPhamK12.lean": {
+      "ParkPhamK12.ascProd.eq_1": [],
+      "ParkPhamK12.ascProd.eq_2": [],
+      "ParkPhamK12.ascProd.eq_def": [],
+      "ParkPhamK12.binomSum.eq_1": [],
+      "ParkPhamK12.binomSum.eq_2": [],
+      "ParkPhamK12.binomSum.eq_def": [],
+      "ParkPhamK12.binomSum_mul_pow2_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.binomSum_mul_pow2_le._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.binomSum_mul_pow2_le._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.choose.eq_1": [],
+      "ParkPhamK12.choose.eq_2": [],
+      "ParkPhamK12.choose.eq_3": [],
+      "ParkPhamK12.choose.eq_def": [],
+      "ParkPhamK12.choose.match_1.congr_eq_1": [],
+      "ParkPhamK12.choose.match_1.congr_eq_2": [],
+      "ParkPhamK12.choose.match_1.congr_eq_3": [],
+      "ParkPhamK12.choose_eq_zero_of_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.choose_eq_zero_of_lt._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.choose_eq_zero_of_lt._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.choose_eq_zero_of_lt._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.choose_eq_zero_of_lt._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.descProd.eq_1": [],
+      "ParkPhamK12.descProd.eq_2": [],
+      "ParkPhamK12.descProd.eq_def": [],
+      "ParkPhamK12.descProd.match_1.congr_eq_1": [],
+      "ParkPhamK12.descProd.match_1.congr_eq_2": [],
+      "ParkPhamK12.fact.match_1.congr_eq_1": [],
+      "ParkPhamK12.fact.match_1.congr_eq_2": [],
+      "ParkPhamK12.genBinomSum.eq_1": [],
+      "ParkPhamK12.genBinomSum.eq_2": [],
+      "ParkPhamK12.genBinomSum.eq_def": [],
+      "ParkPhamK12.genBinomSum_eq_pow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_eq_pow._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_eq_pow._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_eq_pow._proof_1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_eq_pow._proof_1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_eq_pow._proof_1_7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_eq_pow._proof_1_8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_mono._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.genBinomSum_mono._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.mgf_binom_nat_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.mgf_tail_all_I_ge_199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.mgf_tail_all_I_ge_199._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.mgf_tail_all_I_ge_199._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.mgf_tail_all_I_ge_199._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.mgf_tail_base_199_compact": [],
+      "ParkPhamK12.mgf_tail_pow10": [],
+      "ParkPhamK12.mgf_tail_ratio_8": [],
+      "ParkPhamK12.mgf_tail_step": [],
+      "ParkPhamK12.prop4_factor_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.prop4_factor_le._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.prop4_factor_le._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.prop4_prod_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.prop4_prod_bound._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.s2_l3_exact": [],
+      "ParkPhamK12.subcase_1a_I2_fail_lt_eps": [],
+      "ParkPhamK12.subcase_1a_I2_rho_ge2_lt": [],
+      "ParkPhamK12.subcase_1a_I2_rho_l1_taylor": [],
+      "ParkPhamK12.subcase_1a_taylor_terms_exact": [],
+      "ParkPhamK12.subcase_1b_rho_ge2_lt": [],
+      "ParkPhamK12.subcase_1b_rho_l1_taylor": [],
+      "ParkPhamK12.subcase_1b_s2_arith": [],
+      "ParkPhamK12.subcase_1b_sqrt_bound": [],
+      "ParkPhamK12.subcase_1b_taylor_terms_lb": [],
+      "ParkPhamK12.weightedBinomSum.eq_1": [],
+      "ParkPhamK12.weightedBinomSum.eq_2": [],
+      "ParkPhamK12.weightedBinomSum.eq_def": [],
+      "ParkPhamK12.weightedBinomSum_eq_gen": [
+        "propext"
+      ],
+      "ParkPhamK12.weightedBinomSum_le_pow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12.0.ParkPhamK12.choose.match_1.eq_1": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.choose.match_1.eq_2": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.choose.match_1.eq_3": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.descProd.match_1.eq_1": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.descProd.match_1.eq_2": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.fact.match_1.eq_1": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.fact.match_1.eq_2": [],
+      "_private.ParkPhamK12.0.ParkPhamK12.mul_comm_mid": [
+        "propext"
+      ],
+      "_private.ParkPhamK12.0.ParkPhamK12.mul_pull_2nd": [
+        "propext"
+      ],
+      "_private.ParkPhamK12.0.ParkPhamK12.mul_rearr_4": [
+        "propext"
+      ],
+      "_private.ParkPhamK12.0.ParkPhamK12.pow_pos_of_pos": []
+    },
+    "ParkPhamK12Finite.lean": {
+      "ParkPhamK12.checkRow.eq_1": [],
+      "ParkPhamK12.checkRow.eq_2": [],
+      "ParkPhamK12.checkRow.eq_def": [],
+      "ParkPhamK12.checkRow.match_1.congr_eq_1": [],
+      "ParkPhamK12.checkRow.match_1.congr_eq_2": [],
+      "ParkPhamK12.checkRows.eq_1": [],
+      "ParkPhamK12.checkRows.eq_2": [],
+      "ParkPhamK12.checkRows.eq_def": [],
+      "ParkPhamK12.checkRows.match_1.congr_eq_1": [],
+      "ParkPhamK12.checkRows.match_1.congr_eq_2": [],
+      "ParkPhamK12.finite_cdf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPhamK12.finite_cdf._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow.match_1.eq_1": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow.match_1.eq_2": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow_sound._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow_sound._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow_sound._proof_1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow_sound._proof_1_6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRow_sound._simp_1_4": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRows.match_1.eq_1": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRows.match_1.eq_2": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRows_get": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRows_get._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checkRows_get._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checked": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.checked._proof_1_1": [],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.choose_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.choose_step._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.choose_step._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.choose_step._proof_1_3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.choose_step._proof_1_4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.ParkPhamK12Finite.0.ParkPhamK12.choose_step._proof_1_5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Adaptive.lean": {
+      "ParkPham.Process.child": [],
+      "ParkPham.Process.mk.inj": [],
+      "ParkPham.Process.mk.injEq": [
+        "propext"
+      ],
+      "ParkPham.Process.mk.sizeOf_spec": [],
+      "ParkPham.Process.positive": [],
+      "ParkPham.Process.rate": [],
+      "ParkPham.Process.same": [],
+      "ParkPham.Process.size": [],
+      "ParkPham.adaptive_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.child_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.child_level._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.depth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.depth._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.depth._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.dyadic_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.dyadic_iff._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.dyadic_iff._proof_1_2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.failures.eq_1": [],
+      "ParkPham.failures.eq_2": [],
+      "ParkPham.failures.eq_def": [],
+      "ParkPham.failures.match_1.congr_eq_1": [],
+      "ParkPham.failures.match_1.congr_eq_2": [],
+      "ParkPham.floor_child_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.floor_child_level._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.floor_dyadic_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.floor_dyadic_iff._proof_1_1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "_private.Adaptive.0.ParkPham.failures.match_1.eq_1": [],
+      "_private.Adaptive.0.ParkPham.failures.match_1.eq_2": [],
+      "_private.Adaptive.0.ParkPham.mixture": [
+        "propext"
+      ],
+      "_private.Adaptive.0.ParkPham.sum_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Spec.lean": {
+      "ParkPham.Tail.mk.inj": [],
+      "ParkPham.Tail.mk.injEq": [
+        "propext"
+      ],
+      "ParkPham.Tail.mk.sizeOf_spec": [],
+      "ParkPham.all_tail_thresholds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.tails_valid": [
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.xTail_valid": []
+    },
+    "Products.lean": {
+      "ParkPham.Products.all_products": [
+        "Classical.choice",
+        "propext"
+      ],
+      "ParkPham.Products.all_products._proof_1_1": [
+        "Classical.choice",
+        "propext"
+      ]
+    },
+    "Statements.lean": {
+      "ParkPham.Statements.adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.allRanks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.binomial12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.cap10": [],
+      "ParkPham.Statements.cap7": [],
+      "ParkPham.Statements.cap8": [],
+      "ParkPham.Statements.cap9": [],
+      "ParkPham.Statements.finite12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.product10": [],
+      "ParkPham.Statements.product7": [],
+      "ParkPham.Statements.product8": [],
+      "ParkPham.Statements.product9": [],
+      "ParkPham.Statements.products": [
+        "Classical.choice",
+        "propext"
+      ],
+      "ParkPham.Statements.small12": [],
+      "ParkPham.Statements.tail10": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.tail12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.tail7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.tail8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.tail9": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ParkPham.Statements.xTail7": []
+    }
+  },
+  "smoke": [
+    {
+      "source": "certify_pp_k7_tree.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k7_tree.json",
+      "counts": [
+        299,
+        3536,
+        998999987
+      ],
+      "sha256": "1b316272a1741df2a8e9d40fe7ed3b969c87f0e3471b14b4f70ca6ae8d337e56"
+    },
+    {
+      "source": "certify_pp_k8_fulltree.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k8_fulltree.json",
+      "counts": [
+        79,
+        500,
+        998999951
+      ],
+      "sha256": "ae9165d61092dd39a0815cf34ec03eb34687cf6c03aed2b9294d03ad72a389c8"
+    },
+    {
+      "source": "certify_pp_k8_tree.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k8_tree.json",
+      "counts": [
+        142,
+        884,
+        998999981
+      ],
+      "sha256": "06158d51d5b31e1bfc0ca9ecc67666c555e7f65c51695d1911e2a18c92cf0fe2"
+    },
+    {
+      "source": "certify_pp_k9.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k9.json",
+      "counts": [
+        152,
+        627,
+        998999984
+      ],
+      "sha256": "af4a68415b8b064b25177d3dbf4623b8c74b62c359c6a419c7557f9c174a7fa6"
+    },
+    {
+      "source": "certify_pp_k10.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k10.json",
+      "counts": [
+        80,
+        287,
+        998999963
+      ],
+      "sha256": "240a5adc4ba7a866a74f13503623de1dd04bb757e1c9b542f1d589fd5357b924"
+    },
+    {
+      "source": "certify_pp_k12.py",
+      "args": [],
+      "stderr": "",
+      "certificate": "cert_pp_k12.json",
+      "counts": [
+        196,
+        12324,
+        24
+      ],
+      "sha256": "17e15a95cbc71b5fa67977cdd7b4919571c87ab5022ac9b04a38766bc8893e5d"
+    },
+    {
+      "source": "ci/replay_tree.py",
+      "args": [],
+      "stderr": "",
+      "stdout": "Adaptive replay passed: 5 complete ledgers, 5834 boxes\n"
+    },
+    {
+      "source": "ci/replay_k12.py",
+      "args": [],
+      "stderr": "",
+      "stdout": "K12 PASS singleton I2 finite=12324 empty=24 tail=199\n"
+    },
+    {
+      "source": "ci/regressions.py",
+      "args": [],
+      "stderr": "",
+      "stdout": "PASS integer enclosures, wide search and 18 rejected certificate mutations\n"
+    }
+  ]
+}

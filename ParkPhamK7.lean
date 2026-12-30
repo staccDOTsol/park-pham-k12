@@ -2,21 +2,10 @@
 ParkPhamK7.lean
 Author: @staccoverflow
 
-Standalone, zero-import Lean 4.37.1 formalization of the core Halving-Tree
-Legal-Path DP, geometric-tail ratio, rational log2(1.8) and x_slack bounds,
-and J >= 43 threshold theorems for the sharpened Park-Pham / Kahn-Kalai
-Theorem with Optimal Convergence Rate:
-
-  Let H be an l-bounded hypergraph (l >= 1) on a finite set X that is not
-  q-small (q in (0, 1)), and let eps in (0, 1). If
-    p >= min(1, 7 * q * log2(l / eps)),
-  then Pr[exists S in H such that S subseteq X_p] > 1 - eps.
-
-This reduces Bell (E-JC 2023, arXiv:2210.03691v2, Theorem 3) from K = 48
-to K = 7 (a 6.857x reduction, K_ln <= 10.0989).
-
-Zero imports (zero Mathlib, zero Std), zero sorry, zero native_decide,
-zero custom axioms, zero floating-point arithmetic.
+Standalone Lean 4.37.1 arithmetic lemmas for the K = 7 companion.
+The theorems below prove exactly the displayed integer statements.
+Numerical enclosures, the finite certificate replay, and the application
+to the hypergraph process are separate obligations.
 -/
 
 set_option autoImplicit false
@@ -40,7 +29,7 @@ theorem geom_tail_ratio_ok :
   decide
 
 /-- Theorem 3: Exact rational upper bound on exp(-5.8 * 0.14) = exp(-812/1000):
-    7-term Taylor lower bound for exp(812/1000) strictly exceeds 10000/4441,
+    Degree-seven Taylor lower bound for exp(812/1000) strictly exceeds 10000/4441,
     hence rho_0 = exp(-5.8 * 0.14) < 4441/10000.
     Truncated lower bounds (in units of 10^-6):
       t0 = 1000000, t1 = 812000, t2 = 329672, t3 = 89231,
@@ -78,7 +67,7 @@ theorem x_slack_rational_exact :
     35 * 11 - 29 * 13 = 8 /\ 29 * 11 = 319 := by
   decide
 
-/-- Theorem 7: Certified C_prod <= 26.30 satisfies log2(26.30) < 19/4 = 4.75
+/-- Theorem 7: The proposed cap C_prod <= 26.30 satisfies log2(26.30) < 19/4 = 4.75
     (since 263^4 < 2^19 * 10^4). -/
 theorem C_prod_log2_lt_19_4 :
     263 ^ 4 < 2 ^ 19 * 10 ^ 4 := by

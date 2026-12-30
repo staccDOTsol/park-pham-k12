@@ -1,79 +1,114 @@
-# Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate: `K = 48 -> K = 12`
+# K = 12 by a uniform retry bound
 
-Author: `@staccoverflow`
-Date: 2026-12-29
+The hypotheses, product sampling argument and singleton case are in
+[ASSUMPTIONS.md](ASSUMPTIONS.md). The conclusion here is
+`Pr[∃ S ∈ H, S ⊆ X_p] > 1 − eps` for
+`p ≥ min(1, 12 q log₂(l/eps))`. The natural-log coefficient is at most
+**17.3124**. The Python and Lean checks certify the numerical conditions
+below. The reduction to these conditions is a paper argument.
 
-## Theorem
+## Rank and budget
 
-Let `H` be an `l`-bounded hypergraph (`l >= 1`) on a finite set `X` that is not
-`q`-small (`q in (0, 1)`), and let `eps in (0, 1)`. If
+For `l ≥ 2` let `s = floor(log₂ l) ≥ 1`, `x = log₂(1/eps) > 0`,
+`B = 12 (s + x)`, `I = max(2, floor(B/(15/2)))` and `L = B/I`.
+Then `I L ≤ 12 log₂(l/eps)`. At most `s + 1` accepted steps suffice,
+including the singleton hit. Take `M(r) = E(r,L)/rho` for ranks `r ≥ 2`,
+allowing retries at unchanged rank. This gives a conditional failure
+probability at most `rho` for each non-singleton trial. The singleton
+and cumulative budget checks below use the same bound.
 
-`p >= min(1, 12 * q * log2(l / eps))`,
+On a successful halving path each term of size `t` can be charged at
+most once. Indeed `floor(r/2) < t ≤ r` implies all later ranks are
+smaller than `t`, and also `r ≤ 2t − 1`. Summing the resulting bounds,
 
-then
+```
+Σ E(r,L) ≤ S₂(L) = Σ_{t≥2} binom(2t−1,t)/L^t
+                 = ((1 − 4/L)^(−1/2) − 1)/2 − 1/L    (L > 4).
+```
 
-`Pr[exists S in H such that S subseteq X_p] > 1 - eps`.
+The identity follows from the binomial series and
+`binom(2t−1,t) = binom(2t,t)/2` for `t ≥ 1`. Each term decreases in `L`.
 
-- Base-2 log constant: **`K <= 12`** (**`4.000x` reduction** vs T. Bell, E-JC 2023,
-  `arXiv:2210.03691v2` Theorem 3, `K = 48`).
-- Natural log equivalent: **`K_ln <= 17.3124`** (`12 / ln 2 <= 17.312340490`).
-- Prior-art honesty: for fixed `eps = 1/2`, Tran and Vu (E-JC 2024,
-  `arXiv:2303.02144`) already achieved `K = 3.998` (`p_c <= 3.998 q log2 l`).
-  Our improvement applies specifically to the **full optimal-convergence-rate
-  theorem** for all `l >= 1` and all `eps in (0, 1)`.
+## Two rounds
 
-## Three Exact Sharpenings of Bell (2023, Theorem 3)
+`I = 2` is equivalent to `s + x < 15/8`, hence to `s = 1` and
+`0 < x < 7/8`. Here `l ∈ {2,3}` and `L ≥ 6`. With `m₀ = 1/5`
+and `rho = 3013/10000`, the non-singleton loss is at most
+`3/36 + 1/216 = 19/216 < (1/2 − m₀) rho`. The degree-seven Taylor
+polynomial of `exp(6/5)` exceeds `1/rho`, giving the singleton bound.
+The chance of fewer than two successes is at most
 
-1. **Exact singleton removal (`t = 1`).**
-   Reserve a budget `m_0` exclusively for level `l_i = 1`, leaving `0.5 - m_0`
-   for all levels `l_i >= 2`. Because every set added to `U` at levels `l_i >= 2`
-   has size `t >= 2`, the total expected weight across all `l_i >= 2` is bounded by:
-   `S_2(L) = sum_{t=2}^inf L^{-t} binom(2t - 1, t) = (1/2)*(1/sqrt(1 - 4/L) - 1) - 1/L`.
-   Setting the per-step Markov threshold to `M_i = E_i / rho` yields
-   `Pr[fail step i | history] < rho` for every `l_i >= 2`, where `rho >= S_2(L) / (0.5 - m_0)`.
-   When `l_i = 1` is reached, `U union H_i` undercovers `H` with
-   `sum_{U in U} q^{|U|} <= 0.5 - m_0`, so either `empty in H_i` (already won) or
-   `|H_i| > m_0 / q`. A random subset `W_i` of density `L * q` misses all
-   singletons in `H_i` with probability at most `(1 - L * q)^{|H_i|} <= exp(-L * m_0) <= rho`.
+```
+1 − (1 − rho)^2 = 51181831/100000000 < 5452/10000 < 2^(−7/8) < eps.
+```
 
-2. **Adaptive zero-`floor`-loss `L = B / I` (`L_0 = 7.5`).**
-   With `s_max = floor(log2 l) >= 1`, `x = log2(1/eps) > 0`, and
-   `B = 12 * (s_max + x) <= 12 * log2(l / eps)`, set `I = max(2, floor(B / 7.5))`
-   and `L = B / I`, so `I * L * q = B * q <= p` with zero `floor` loss.
-   - If `I = 2`, then `B < 22.5`, forcing `s_max = 1` (`l in {2, 3}`),
-     `x < 7/8`, and `L >= 6`. Since `H` is `l`-bounded (`l <= 3`), every
-     `l_{i(t)} <= 3`, so `S_2(l <= 3, L = 6) <= C(3,2)/6^2 + C(3,3)/6^3 = 3/36 + 1/216 = 19/216`
-     (exact `binom(3, 3) = 1`, not the general `binom(2t - 1, t)` bound). With `m_0 = 0.20`,
-     `rho <= 0.30119421`, so `Pr[fail] <= 1 - (1 - rho)^2 = 0.51167047 < 2^{-7/8} = 0.54525386 < eps`.
-   - If `I >= 3`, then `L >= 7.5`. With `m_0 = 0.164`, both
-     `S_2(7.5) / 0.336 < 0.29342774 < 0.294` and `exp(-7.5 * 0.164) < 0.294`.
+The second comparison uses eighth powers. One interval suffices.
 
-3. **1-line MGF tail (`lambda = 2`) + exact binomial CDF.**
-   In `I` steps, `s_max + 1` successes guarantee `l_i = 0`, and the number of
-   successes stochastically dominates `Bin(I, 1 - rho)`.
-   By the 1-line MGF `Pr[Bin(I, 1 - rho) <= s_max] <= 2^{s_max} * ((1 + rho)/2)^I`,
-   since `1 - log2(1.294) = 0.62816238 > 0.625`, for ALL `I >= 199` we have
-   `0.625 * (I + 1) <= I * (1 - log2(1.294))`, yielding `Pr[fail] < eps`.
-   For ALL `3 <= I <= 198` and `1 <= s_max <= floor(0.625 * (I + 1))`
-   (`12,348` pairs), [certify_pp_k12.py](file:///Users/stacc/.gemini/antigravity/scratch/helium_park_pham/certify_pp_k12.py)
-   verifies `Pr[Bin(I, 1 - rho) <= s_max] < eps` strictly using 60-digit
-   directed-rounding `Decimal` with zero IEEE-754 `float` anywhere.
+## Three or more rounds
 
-## Edge Case Note (`q`, `|X|`, and `1 - (1 - Lq)^I`)
+For `I ≥ 3`, the floor condition is exactly
+`5I/8 ≤ s + x < 5(I+1)/8`, with `x > 0`. The converse follows by
+multiplying by `8/5` and taking floors. In particular `L ≥ 15/2`.
+Choose `m₀ = 164/1000` and `rho = 294/1000`. Squaring positive numbers
+gives `sqrt(15/7) < 1464/1000`, whence
+`S₂(15/2) < 296/3000 < (1/2 − m₀) rho`. The degree-five Taylor
+polynomial of `exp(123/100)` exceeds `1/rho`. Thus the allocated
+non-singleton budgets sum to at most `1/2 − m₀` and every trial has
+conditional success probability at least `706/1000`.
 
-To apply Bell's Proposition 4 (`W_i` uniform of exact size `L * q * |X_i|`),
-note that `1 - (1 - L*q)^I <= I * L * q = B * q <= p`, so the union
-`W = union_{i=1}^I W_i` is stochastically dominated by `X_p`. Adding dummy
-elements not belonging to any hyperedge in `H` (the standard argument in
-Bell 2023, Section 3) ensures `L * q * |X_i|` is an integer with zero loss;
-if `L * q >= 1`, then `p >= 12 * q * log2(l/eps) >= 12 * q > 1`, so `p = 1`
-and `X_1 = X` succeeds with probability `1 > 1 - eps`.
+Count future trials as successes after finishing. Given the history,
+couple each success with a fresh uniform variable below its conditional
+success probability, then sample the rest of the step conditional on
+that outcome. Each uniform below `706/1000` forces a success. This
+bounds the probability of missing the deadline by `Pr[Y ≤ s]` for
+`Y ~ Bin(I, 706/1000)`, even when ranks depend on previous trials.
 
-## Certification Summary (`cert_pp_k12.json`)
+### Finite domain
 
-| Case | Range | Result |
-| --- | --- | --- |
-| Case 0 | `l = 1, eps in (0, 1)` | `exp(-6 log2(1/eps)) = eps^(6/ln 2) < eps` (`6/ln 2 >= 8.656`) |
-| Subcase 1a | `I = 2` (`l in {2, 3}, x < 7/8`) | `pr_fail_hi = 0.51167047 < 0.54525386 = eps_min_lo` |
-| Subcase 1b finite | `3 <= I <= 198, 1 <= s_max <= floor(0.625*(I+1))` | `12,348/12,348` pairs PASS (zero `float`, `4.37s`) |
-| Subcase 1b tail | `I >= 199` (all `l >= 2, eps in (0, 1)`) | `rate_lo = 0.62816238 > 0.625` (`diff_lo = 0.00316238`) |
+For each `3 ≤ I ≤ 198`, take every `1 ≤ s ≤ floor(5(I+1)/8)`.
+Define `z = 5(I+1) − 8s`. The legal interval for `x` is
+`[5I/8 − s, z/8) ∩ (0,∞)`. It is empty exactly when `z = 0`, which
+occurs at `(I,s) = (8k−1,5k)` for `k = 1,…,24`. The integer inequality
+
+```
+A = Σ_{j=0}^s binom(I,j) 706^j 294^(I−j)
+A^8 2^z < 1000^(8I)
+```
+
+holds for **all 12,348 pairs**, including these 24 empty cases. Hence
+for the 12,324 nonempty cells, `Pr[Y ≤ s] < 2^(−z/8) < eps`.
+Every integer rank with that `s` lies in `[2^s, 2^(s+1)−1]`.
+
+### Infinite domain
+
+For `I ≥ 199`, apply Markov's inequality to `2^(−Y)` to obtain
+`Pr[Y ≤ s] ≤ 2^s (1294/2000)^I`. The exact base comparison
+`32 (32 (1294/2000)^8)^199 < 1` and step `32 (1294/2000)^8 < 1`
+give `2^(5(I+1)/8) (1294/2000)^I < 1` throughout. Since
+`s + x < 5(I+1)/8`, the required strict bound follows.
+
+## Replay and margins
+
+[certify_pp_k12.py](certify_pp_k12.py) emits [the full ledger](cert_pp_k12.json)
+on stdout. Each row of `rows_I_ratio8_hi_scaled` pairs `I` with the
+list indexed by `s` starting at 1. The entries are the ceilings of
+`10^12 A^8 2^z / 1000^(8I)`. Among nonempty cells the largest ceiling
+is **498056467434** at **(3,2)**. Decisions use unrounded integers.
+For log conversion the first six terms of the positive `2 atanh(1/3)`
+series, with the next term times `9/8` bounding the remainder, enclose
+`ln 2` between `693147/10^6` and `7/10`.
+
+[ci/replay_k12.py](ci/replay_k12.py) independently convolves integer
+Bernoulli masses, checks total mass at each round, rechecks the rates
+and tail, and compares every ledger byte. For `0 ≤ x ≤ 1`, the degree-12
+exponential polynomial has remainder at most `(14/13)/13!`. For the
+negative singleton arguments the degree-12 polynomial is an upper
+bound by Taylor's theorem. Neither Python entry point writes files.
+
+[ParkPhamK12Finite.lean](ParkPhamK12Finite.lean) proves
+`ParkPhamK12.finite_cdf` for the same full finite range by a kernel
+computation linked to the recursive `binomSum`. It recomputes the exact
+integer tests independently of JSON. [ParkPhamK12.lean](ParkPhamK12.lean)
+checks the rate arithmetic and proves `mgf_binom_nat_scaled` and
+`mgf_tail_all_I_ge_199`. The analytic interpretation of these
+inequalities remains in the argument above.

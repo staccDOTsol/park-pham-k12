@@ -2,20 +2,10 @@
 ParkPhamK9.lean
 Author: @staccoverflow
 
-Standalone, zero-import Lean 4.37.1 formalization of the core per-level
-Geometric-MGF, doubly-exponential tail, and exact rational certificate lemmas
-for the sharpened Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate:
-
-  Let H be an l-bounded hypergraph (l >= 1) on a finite set X that is not
-  q-small (q in (0, 1)), and let eps in (0, 1). If
-    p >= min(1, 9 * q * log2(l / eps)),
-  then Pr[exists S in H such that S subseteq X_p] > 1 - eps.
-
-This reduces Bell (E-JC 2023, arXiv:2210.03691v2, Theorem 3) from K = 48
-to K = 9 (a 5.333x reduction, K_ln <= 12.9843).
-
-Zero imports (zero Mathlib, zero Std), zero sorry, zero native_decide,
-zero custom axioms, zero floating-point arithmetic.
+Standalone Lean 4.37.1 arithmetic lemmas for the K = 9 companion.
+The theorems below prove exactly the displayed integer statements.
+Numerical enclosures, the finite certificate replay, and the application
+to the hypergraph process are separate obligations.
 -/
 
 set_option autoImplicit false
@@ -45,7 +35,7 @@ theorem geom_tail_ratio_ok :
   decide
 
 /-- Theorem 3: Exact rational upper bound on exp(-7 * 0.112) = exp(-784/1000):
-    7-term Taylor lower bound for exp(784/1000) strictly exceeds 10000/4566,
+    Degree-seven Taylor lower bound for exp(784/1000) strictly exceeds 10000/4566,
     hence rho_0 = exp(-7 * 0.112) < 4566/10000.
     Truncated lower bounds (in units of 10^-6):
       t0 = 1000000

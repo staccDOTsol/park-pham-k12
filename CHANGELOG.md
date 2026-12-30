@@ -2,6 +2,18 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-30 — P0 certificate and CI backfill
+
+All six ledgers now regenerate on stdout with deterministic bounds.
+The five tree profiles cover every legal successor and evaluate the
+worst low continuation before high-level delays. The K = 12 kernel
+proof covers the full finite domain. The pinned gate checks the
+compiled theorem inventory, parameters, products and exact replay.
+
+[Coverage](COVERAGE.md) and the [local verification report](P0_FIX_RESULT.md)
+supersede earlier verification claims, counts, timings and output paths.
+The entries below are retained as revision history.
+
 ## 2026-12-29T16:33Z - Add full Halving-Tree DP `certify_pp_k8_fulltree.py` (`K = 8`, `6.000x` verified)
 
 - **Summary:** Added `certify_pp_k8_fulltree.py` + `cert_pp_k8_fulltree.json` closing the Case 1 greedy-path gap for **`K = 8`** (`6.000x` vs Bell 2023, `K_ln <= 11.5416`) using full legal-path Halving-Tree DP across ALL cases (0, 1, 2, 3), `AST_FLOAT_LITERALS: []`, `909` boxes, `max_pr_over_eps = 0.99999137 < 1.0`. Promoted full-tree `K = 8` as the gap-free headline bound and honestly marked `K = 7`'s Case 1 greedy-path status (`#5159`) as an open follow-up in `README.md`. All 25 prior files left byte-for-byte intact.

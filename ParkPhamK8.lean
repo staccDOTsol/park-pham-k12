@@ -2,21 +2,10 @@
 ParkPhamK8.lean
 Author: @staccoverflow
 
-Standalone, zero-import Lean 4.37.1 formalization of the core Halving-Tree
-Legal-Path DP, geometric-tail ratio, rational log2(1.7) and x_slack bounds,
-and J >= 22 threshold theorems for the sharpened Park-Pham / Kahn-Kalai
-Theorem with Optimal Convergence Rate:
-
-  Let H be an l-bounded hypergraph (l >= 1) on a finite set X that is not
-  q-small (q in (0, 1)), and let eps in (0, 1). If
-    p >= min(1, 8 * q * log2(l / eps)),
-  then Pr[exists S in H such that S subseteq X_p] > 1 - eps.
-
-This reduces Bell (E-JC 2023, arXiv:2210.03691v2, Theorem 3) from K = 48
-to K = 8 (a 6.000x reduction, K_ln <= 11.5416).
-
-Zero imports (zero Mathlib, zero Std), zero sorry, zero native_decide,
-zero custom axioms, zero floating-point arithmetic.
+Standalone Lean 4.37.1 arithmetic lemmas for the K = 8 companion.
+The theorems below prove exactly the displayed integer statements.
+Numerical enclosures, the finite certificate replay, and the application
+to the hypergraph process are separate obligations.
 -/
 
 set_option autoImplicit false
@@ -40,7 +29,7 @@ theorem geom_tail_ratio_ok :
   decide
 
 /-- Theorem 3: Exact rational upper bound on exp(-5.9 * 0.14) = exp(-826/1000):
-    7-term Taylor lower bound for exp(826/1000) strictly exceeds 10000/4379,
+    Degree-seven Taylor lower bound for exp(826/1000) strictly exceeds 10000/4379,
     hence rho_0 = exp(-5.9 * 0.14) < 4379/10000.
     Truncated lower bounds (in units of 10^-6):
       t0 = 1000000, t1 = 826000, t2 = 341138, t3 = 93926,
@@ -85,7 +74,7 @@ theorem x_slack_rational_exact :
     80 * 13 - 59 * 17 = 37 /\ 59 * 13 = 767 := by
   decide
 
-/-- Theorem 8: Certified C_prod <= 9.41 satisfies log2(9.41) < 13/4 = 3.25
+/-- Theorem 8: The proposed cap C_prod <= 9.41 satisfies log2(9.41) < 13/4 = 3.25
     (since 941^4 < 2^13 * 100^4). -/
 theorem C_prod_log2_lt_13_4 :
     941 ^ 4 < 2 ^ 13 * 100 ^ 4 := by
@@ -106,7 +95,7 @@ theorem J0_tail_all_J_ge_22 :
 /-- Theorem 10: General Halving-Tree DP soundness!
     A legal halving path starting at l is a list of ranks with every step
     satisfying `nxt <= cur / 2`. Any DP table `dp` satisfying:
-      - `dp 0 >= 1`
+      - `forall cur, f cur <= dp cur`
       - `forall cur, 0 < cur -> forall nxt, nxt <= cur / 2 -> dp nxt * f cur <= dp cur`
     upper-bounds the product of `f` along EVERY legal halving path! -/
 def isLegalPath : Nat -> List Nat -> Prop

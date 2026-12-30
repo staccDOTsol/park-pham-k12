@@ -2,36 +2,10 @@
 ParkPhamK12.lean
 Author: @staccoverflow
 
-Standalone, zero-import Lean 4.37.1 formalization of the core combinatorial,
-probabilistic, and pure-Nat arithmetic pillars of the sharpened
-Park-Pham / Kahn-Kalai Theorem with Optimal Convergence Rate:
-
-  Let H be an l-bounded hypergraph (l >= 1) on a finite set X that is not
-  q-small (q in (0, 1)), and let eps in (0, 1). If
-    p >= min(1, 12 * q * log2(l / eps)),
-  then Pr[exists S in H such that S subseteq X_p] > 1 - eps.
-
-This reduces Bell (E-JC 2023, arXiv:2210.03691v2, Theorem 3) from K = 48
-to K = 12 (a 4.000x reduction).
-
-Zero imports (zero Mathlib, zero Std), zero sorry, zero native_decide,
-zero custom axioms, zero floating-point arithmetic.
-
-Proved theorems:
-  1. `prop4_binom_step_bound`       : exact pure-Nat binomial counting step in Bell Prop 4
-  2. `s2_l3_exact`                  : exact S_2(l <= 3, L = 6) = 3/36 + 1/216 = 19/216
-  3. `subcase_1a_I2_rho_ge2_lt`     : (19/216) / (3/10) < 3012/10000
-  4. `subcase_1a_I2_rho_l1_taylor`  : exp(6/5) > 10000/3012 (5-term Taylor lower bound)
-  5. `subcase_1a_I2_fail_lt_eps`    : 1 - (1 - 3012/10000)^2 < 2^(-7/8)
-  6. `subcase_1b_sqrt_bound`        : 15/7 < (1464/1000)^2 (gives 1/sqrt(1 - 4/7.5) < 1.464)
-  7. `subcase_1b_rho_ge2_lt`        : (0.5*(1.464 - 1) - 1/7.5) / 0.336 < 294/1000
-  8. `subcase_1b_rho_l1_taylor`     : exp(123/100) > 1000/294 (5-term Taylor lower bound)
-  9. `mgf_tail_step`                : 2^5 * 1294^8 < 2000^8
- 10. `mgf_tail_all_I_ge_199`        : 2^(5*(I+1)) * 1294^(8*I) < 2000^(8*I) for all I >= 199
- 11. `mgf_binom_nat_scaled`         : exact scaled MGF bound for Bin(I, p) with lambda = 2:
-                                      for all I s : Nat,
-                                        sum_{j <= s} C(I, j) * p^j * r^(I-j) * 2^I
-                                          <= 2^s * (2*r + p)^I
+Standalone Lean 4.37.1 arithmetic lemmas for the K = 12 companion.
+The theorems below prove exactly the displayed integer statements.
+Numerical enclosures, the finite certificate replay, and the application
+to the hypergraph process are separate obligations.
 -/
 
 set_option autoImplicit false
@@ -108,7 +82,7 @@ theorem subcase_1a_I2_rho_ge2_lt :
   decide
 
 /-- Theorem 4: Subcase 1a (I = 2) singleton Taylor bound:
-    5-term Taylor lower bound for exp(6/5) strictly exceeds 10000/3013,
+    Degree-seven Taylor lower bound for exp(6/5) strictly exceeds 10000/3013,
     hence exp(-6/5) < 3013/10000. -/
 theorem subcase_1a_I2_rho_l1_taylor :
     3013 * (393750000 + 472500000 + 283500000 + 113400000 + 34020000 + 8164800 + 1632960 + 279936)
@@ -154,15 +128,8 @@ theorem subcase_1b_s2_arith :
   decide
 
 /-- Theorem 8: Subcase 1b singleton Taylor bound for exp(7.5 * 0.164) = exp(123/100):
-    5-term Taylor lower bound for exp(123/100) strictly exceeds 1000/294.
-    Using exact truncated lower bounds on each term (in units of 10^-6):
-      t0 = 1000000
-      t1 = 1230000
-      t2 = 756450       (exact: 123^2 / 20000 * 10^6)
-      t3 = 310144       (<= 123^3 / 6000000 * 10^6 = 310144.5)
-      t4 = 95369        (<= 123^4 / 2400000000 * 10^6 = 95369.43375)
-      t5 = 23460        (<= 123^5 / 120000000000 * 10^6 = 23460.8807)
-    Sum = 3415423 > 10^6 * 1000 / 294 = 3401360.54. -/
+    Degree-five Taylor lower bound for exp(123/100) strictly exceeds 1000/294.
+    The displayed integer terms sum to 3415423 in millionths. -/
 theorem subcase_1b_taylor_terms_lb :
     756450 * (100 ^ 2 * fact 2) <= 1000000 * 123 ^ 2 /\
     310144 * (100 ^ 3 * fact 3) <= 1000000 * 123 ^ 3 /\
@@ -180,11 +147,8 @@ theorem mgf_tail_step :
     2 ^ 5 * 1294 ^ 8 < 2000 ^ 8 := by
   decide
 
-/-- Helper: base case I = 199 for MGF tail:
-    2^(5*200) * 1294^(8*199) < 2000^(8*199).
-    Using exact ratio bound (2^5 * 1294^8) / 2000^8 <= 98262/100000 and
-    (98262/100000)^25 <= 645/1000, wait we prove 32 * 98264^199 < 100000^199
-    via one 10-power step! -/
+/-- Bound 32 times the 199th power of the one-step factor
+    via nineteen blocks of ten and nine further steps. -/
 theorem mgf_tail_ratio_8 :
     2 ^ 5 * 1294 ^ 8 * 100000 <= 98262 * 2000 ^ 8 := by
   decide
@@ -214,6 +178,8 @@ private theorem mul_pull_2nd (a b c : Nat) :
 private theorem pow_pos_of_pos {a : Nat} (ha : 0 < a) (n : Nat) : 0 < a ^ n :=
   Nat.pow_pos ha
 
+-- The base comparison contains powers with exponents up to 8 × 199.
+set_option exponentiation.threshold 1592 in
 /-- Theorem 10: For all I >= 199, the 1-line lambda = 2 MGF tail holds:
     2^(5*(I+1)) * 1294^(8*I) < 2000^(8*I).
     (Taking 8th roots: 2^(0.625*(I+1)) * ((1 + 0.294)/2)^I < 1.) -/
@@ -286,7 +252,7 @@ theorem mgf_tail_all_I_ge_199 :
               Nat.mul_lt_mul_of_pos_left mgf_tail_step (pow_pos_of_pos (by decide) (8 * (199 + k)))
   exact hstep (I - 199) I (by omega)
 
-/-- Theorem 11: Exact scaled binomial MGF inequality for lambda = 2 (pure Nat, 0 axioms!).
+/-- Theorem 11: Exact scaled binomial MGF inequality for lambda = 2 (pure Nat).
     For any I, s, p, r : Nat:
       sum_{j=0}^{s} C(I, j) * p^j * r^(I-j) * 2^(I-j) <= ...
     Even cleaner:
