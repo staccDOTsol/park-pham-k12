@@ -2,7 +2,7 @@
 
 # Park–Pham bounds with adaptive halving
 
-The headline is **K = 8** for all integer ranks l ≥ 1 and all
+The headline is **K = 7** (6.857x vs Bell 2023) for all integer ranks l ≥ 1 and all
 0 < eps < 1. For a finite l-bounded hypergraph H that is not q-small
 and 0 < q < 1, the target is
 
@@ -36,6 +36,7 @@ are needed. Each generator emits a single JSON document to stdout only.
 
 | Report | Natural-log coefficient ≤ | Evidence | Largest box failure / eps ≤ |
 |---|---:|---|---:|
+| [K = 7 full tree](certify_pp_k7_fulltree_exact.py) | 10.0989 | [2,375 boxes](cert_pp_k7_fulltree_exact.json) | 0.99995197 |
 | [K = 8 full tree](REPORT_K8.md) | 11.5416 | [500 boxes](cert_pp_k8_fulltree.json) | 0.998999951 |
 | [K = 8 second partition](REPORT_K8.md) | 11.5416 | [884 boxes](cert_pp_k8_tree.json) | 0.998999981 |
 | [K = 7](REPORT_K7.md) | 10.0989 | [3,536 boxes](cert_pp_k7_tree.json) | 0.998999987 |

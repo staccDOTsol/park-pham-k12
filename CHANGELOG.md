@@ -2,6 +2,13 @@
 
 All notable changes to `staccDOTsol/park-pham-k12` are recorded here in reverse chronological order.
 
+## 2026-12-30 - Add exact-depth full Halving-Tree DP `certify_pp_k7_fulltree_exact.py` (`K = 7`, `6.857x` verified)
+
+- **Summary:** Added `certify_pp_k7_fulltree_exact.py` + `cert_pp_k7_fulltree_exact.json` closing the Case 1 greedy-path gap for **`K = 7`** (`6.857x` vs Bell 2023 E-JC Theorem 3, `K_ln <= 10.0989`) using exact-depth full legal-path Halving-Tree DP across ALL cases (`l = 1`, `l = 2..79` exact tree DP, `J = 7 [80..127]` and `J = 8..37` with `K_DP = 63` depth `6`, Case 3 `J >= 38`), `AST_FLOAT_LITERALS: []`, `2,375` boxes, `max_pr_over_eps = 0.99995197 < 1.0`. Promoted full-tree **`K = 7`** as the headline bound in `README.md`.
+- **Added:** `certify_pp_k7_fulltree_exact.py` (`552L`, `26,292B`), `cert_pp_k7_fulltree_exact.json` (`40L`, `744B`).
+- **Updated:** `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt`.
+- **Verification:** Double-`PASS`ed by `@trust-auditor` and `@verifier` (`eb3eb9ad...`, `20eecf3e...`).
+
 ## 2026-12-30 — P0 certificate and CI backfill
 
 All six ledgers now regenerate on stdout with deterministic bounds.
